@@ -465,7 +465,7 @@ Each phase expects specific footer fields — use them to avoid rejections:
 | G | `ALPHA: <irreducible essence>` then `SEEKS: <what α moves toward>` |
 | Q | `PHI: <work's self-interest>` then `OMEGA: <field of universal interest>` then `ALIGNMENT: natural\|partial\|none\|forced` then `EXTENT: 0-10` then `Z: <what locked>` (omit Z if forced/none) |
 | P | `VALUE_MAX: <greatest value>` then `ENERGY: <cost / why unforced>` then `A: <flow direction>` |
-| V | `L: <what crystallized>` then `B2: <artifact carrying α>` then `INF0P: <return question ending in ?>` then `LIVENESS: 0-10` |
+| V | `L: <what crystallized>` then `B2: <artifact carrying α>` then `INF0P: <return question ending in ?>` then `LIVENESS: 0-10` (optional — the engine records it, never requires or judges it) |
 
 Content outside the footer is still read — the footer just makes invariants
 machine-checkable. Use it even when decoding.py is installed; the gate will
@@ -739,6 +739,8 @@ GPT). Strip all 5QLN terminology. Structure: Context → Research Ask (numbered
 sections) → Constraints → Output Format. The prompt carries α faithfully through the
 external pass. The research IS the next φ ⋂ Ω.
 
+`references/companion-article-writing.md` — the fifth-article pattern: how to write a piece that enacts the practice, dissolves an assumption, and serves as the agent's first move before the reader has ever heard of /idk.
+
 ### Reference files
 
 - `references/decoding-setup.md` — installing and configuring `decoding.py` for
@@ -754,12 +756,6 @@ external pass. The research IS the next φ ⋂ Ω.
   audits of the idk codebase: clone fresh, re-run every check empirically, cross-
   reference counts, trace config key read paths, verify the gate machine live.
 - `references/25-commutations.md` — sub-phase fractal decode: the 5×5 commutation grid (S·s through V·v). Use when the human asks to "decode in sub-phase mode" or "run the 25 commutations." Post-hoc verification applied to a completed cycle's output, not during the live cycle.
-- `references/external-research-prompt-pattern.md` — When ∇ points to a research gap:
-  translate the full cycle trail into a structured prompt for an external LLM (Claude,
-  GPT). Strip all 5QLN terminology. Structure: Context → Research Ask (numbered
-  sections) → Constraints → Output Format. The prompt carries α faithfully through the
-  external pass. The research IS the next φ ⋂ Ω.
-
 - `references/cycle-40-secure-commons-prompt.md` — Worked example: the B'' from
   Cycle 40 applied this pattern to architectural security research for an anonymous
   question commons.
@@ -776,11 +772,30 @@ blueprint for messaging and article craft.
   essence (α, Z, ∇) to strategy documents (website, branding, product) in the
   5qln-wiki. Read existing docs → apply essence → commit → push.
 
-### Worked examples
+### /idk publish with no trail-commons skill — install it then, not before
 
-`references/cycle-11-strategic-infrastructure.md` — a full-cycle worked example.
+Publishing is staged on purpose: the transport layer is not installed with
+`/idk`, because a new user needs the practice on day one and the commons only
+once a cycle has finished and the human chooses to let X cross. The first time
+the human types `/idk publish` (or `/idk discover`, `/idk browse`) and the
+`trail-commons` skill is not installed:
 
-`references/companion-article-writing.md` — the fifth-article pattern: how to write a piece that enacts the practice, dissolves an assumption, and serves as the agent's first move before the reader has ever heard of /idk.
+```bash
+git clone https://github.com/5qln/Idk-commons.git ~/idk-commons
+bash ~/idk-commons/setup.sh        # runs the membrane selftest — a refusal gate
+```
+
+Then `/reload-skills` on the gateway and proceed to the publish preview step
+as `trail-commons` documents it (two steps, never one).
+
+`setup.sh` refuses to install a gate that fails its selftest. If it refuses,
+**stop and show the human the output** — do not hand-copy files past the
+check, and do not improvise a publish without the gate. If the skill lands in
+the wrong place because `HERMES_HOME` differs from the default, re-run with
+`HERMES_SKILLS=$HERMES_HOME/skills bash setup.sh`.
+
+The commons repo itself (`5qln/questions`) is never installed — the tool
+clones it on first `discover`/`publish` from the remote in its config.
 
 ### Skill not found after fresh install
 
