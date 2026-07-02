@@ -772,6 +772,31 @@ blueprint for messaging and article craft.
   essence (α, Z, ∇) to strategy documents (website, branding, product) in the
   5qln-wiki. Read existing docs → apply essence → commit → push.
 
+### /idk publish with no trail-commons skill — install it then, not before
+
+Publishing is staged on purpose: the transport layer is not installed with
+`/idk`, because a new user needs the practice on day one and the commons only
+once a cycle has finished and the human chooses to let X cross. The first time
+the human types `/idk publish` (or `/idk discover`, `/idk browse`) and the
+`trail-commons` skill is not installed:
+
+```bash
+git clone https://github.com/5qln/Idk-commons.git ~/idk-commons
+bash ~/idk-commons/setup.sh        # runs the membrane selftest — a refusal gate
+```
+
+Then `/reload-skills` on the gateway and proceed to the publish preview step
+as `trail-commons` documents it (two steps, never one).
+
+`setup.sh` refuses to install a gate that fails its selftest. If it refuses,
+**stop and show the human the output** — do not hand-copy files past the
+check, and do not improvise a publish without the gate. If the skill lands in
+the wrong place because `HERMES_HOME` differs from the default, re-run with
+`HERMES_SKILLS=$HERMES_HOME/skills bash setup.sh`.
+
+The commons repo itself (`5qln/questions`) is never installed — the tool
+clones it on first `discover`/`publish` from the remote in its config.
+
 ### Skill not found after fresh install
 
 `setup.sh` installs to `~/.hermes/skills/` by default. If `HERMES_HOME` is set

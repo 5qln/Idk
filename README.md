@@ -77,6 +77,13 @@ Three ways to walk the cycle: **Step by step** (pause at each phase), **Flow** (
 through in one movement), or **Decode** (see the formal language alongside the
 conversation). Tell the agent which you want — or let it choose.
 
+That one message is the whole install. When a cycle ends and you choose to
+share its question, type `/idk publish` — if the transport layer
+([Idk-commons](https://github.com/5qln/Idk-commons)) isn't installed yet, the
+agent installs it at that moment. Nothing else is ever installed: the public
+commons ([questions](https://github.com/5qln/questions)) is reached by the
+tool on its own.
+
 ---
 
 ## What's here
