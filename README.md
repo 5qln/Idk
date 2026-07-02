@@ -104,6 +104,18 @@ cycle without a human has been removed — see ARCHITECTURE.md, "What is not her
 
 ---
 
+## The three repositories
+
+One membrane, three repos — each holds one part and only that part:
+
+| Repo | Role |
+| --- | --- |
+| [5qln/Idk](https://github.com/5qln/Idk) | **The practice.** This repo — `/idk`, the gate-enforced cycle a human walks with an agent. Trails stay here, private. |
+| [5qln/Idk-commons](https://github.com/5qln/Idk-commons) | **The transport.** `trail-commons` — strips a finished cycle to X and ∞0′, gates it, and carries it to the commons only after the human attests. |
+| [5qln/questions](https://github.com/5qln/questions) | **The commons of record.** Questions only, CC0, no authors. One person's published question becomes another person's starting point. |
+
+---
+
 ## The seal
 
 ```
