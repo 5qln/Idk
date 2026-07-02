@@ -77,6 +77,13 @@ Three ways to walk the cycle: **Step by step** (pause at each phase), **Flow** (
 through in one movement), or **Decode** (see the formal language alongside the
 conversation). Tell the agent which you want — or let it choose.
 
+That one message is the whole install. When a cycle ends and you choose to
+share its question, type `/idk publish` — if the transport layer
+([Idk-commons](https://github.com/5qln/Idk-commons)) isn't installed yet, the
+agent installs it at that moment. Nothing else is ever installed: the public
+commons ([questions](https://github.com/5qln/questions)) is reached by the
+tool on its own.
+
 ---
 
 ## What's here
@@ -101,6 +108,18 @@ conversation). Tell the agent which you want — or let it choose.
 
 Three sealed layers plus the Void subsystem. Everything that once tried to *run* the
 cycle without a human has been removed — see ARCHITECTURE.md, "What is not here."
+
+---
+
+## The three repositories
+
+One membrane, three repos — each holds one part and only that part:
+
+| Repo | Role |
+| --- | --- |
+| [5qln/Idk](https://github.com/5qln/Idk) | **The practice.** This repo — `/idk`, the gate-enforced cycle a human walks with an agent. Trails stay here, private. |
+| [5qln/Idk-commons](https://github.com/5qln/Idk-commons) | **The transport.** `trail-commons` — strips a finished cycle to X and ∞0′, gates it, and carries it to the commons only after the human attests. |
+| [5qln/questions](https://github.com/5qln/questions) | **The commons of record.** Questions only, CC0, no authors. One person's published question becomes another person's starting point. |
 
 ---
 

@@ -18,8 +18,6 @@ Email **security@5qln.com**. Please include:
 - reproduction steps or a proof-of-concept,
 - whether private phase markers (α, Z, ∇, B″) could leak as a result.
 
-Encrypt sensitive reports with our PGP key: `TODO: publish fingerprint here`.
-
 ## What to expect
 
 - Acknowledgement within **3 business days**.
