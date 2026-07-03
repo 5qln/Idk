@@ -60,6 +60,8 @@ purpose.
 | `scripts/decoding.py` | canonical decoder | changing phase-essence decoding / footer validation |
 | `scripts/idk_state.py`, `idk_tick.py` | Void engine + watchdog | Void posture logic (never make the watchdog a driver) |
 | `scripts/archive_cycle.py`, `view_patterns.py` | trail storage + read-only viewer | never let the viewer fabricate connections |
+| `scripts/intake.py`, `skills/intake/SKILL.md` | external-cycle intake compiler (see `INTAKE.md`) | never let it supply, classify, or attest — it compiles what the human decoded, through the existing gates |
+| `scripts/ksheet.py`, `skills/ksheet/SKILL.md` | K-sheet compiler — the known as in-language context (see `KSHEETS.md`) | keep the two forms disjoint: a sheet forbids the seal a surface requires; never let a sheet near the trail or the membrane |
 | `tests/` | pytest suite + link checker | always add/adjust tests with behavior changes |
 
 ## Conventions
