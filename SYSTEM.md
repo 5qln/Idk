@@ -153,12 +153,14 @@ human-input window.
 | --- | --- |
 | `codex.md` | **L1 — Language.** Nine invariant lines. Sealed, byte-identical. |
 | `skills/idk/SKILL.md` | **D1 — Decoder.** The one skill that operates the cycle. |
-| `skills/idk/references/` | Symbol precision, the 25 commutations, trail format, install host. |
+| `skills/idk/references/` | Symbol precision, the 25 commutations, trail format, the two intake events, install host. |
 | `bin/lint.py` | **C1 — Compiler.** Thin form-check on any surface carrying the grammar. |
 | `scripts/xyzab_state.py` | Gate machine — enforces `x→y→z→a→b`, persists state, auto-archives on reset. |
 | `scripts/decoding.py` | Canonical decoder — phase-essence decoding, footer validation. |
 | `scripts/idk_state.py` / `idk_tick.py` | Void engine + watchdog (watches Void timers; never starts `S`). |
 | `scripts/archive_cycle.py` / `view_patterns.py` | Trail storage + read-only pattern viewer. |
+| `scripts/intake.py` + `skills/intake/` | Intake — compiles an externally-walked cycle into the same trail, attested per phase (see `INTAKE.md`). |
+| `scripts/ksheet.py` + `skills/ksheet/` | K-sheets — any material compiled into in-language *context*; K-register, never a cycle, never the trail (see `KSHEETS.md`). |
 | `config.yaml` | Void posture settings. |
 | `README · USER-GUIDE · ARCHITECTURE · TROUBLESHOOTING · HERMES` | Human-facing docs. |
 

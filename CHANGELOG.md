@@ -24,6 +24,11 @@ not (yet) use SemVer — the Codex seal is the identity, not a version number.
   fields and the ∞0 symbol, and lives outside the trail. Serves the other
   half of the One Law: `A = K` — the agent's ground, prepared in the
   language's own shapes.
+- The two intake events woven into the documentation system: a reference page
+  for operating agents (`skills/idk/references/intake-and-ksheets.md`), rows
+  in `SYSTEM.md`'s artifact index, and `ROADMAP.md` §7 placing them in the
+  fractal frame (intake at window scale 0; K-sheets as the honest carrier for
+  the Axis-2 `B''→∞0'` feed).
 
 ### Fixed
 - Off-by-one in the L4 detector: the cron watchdog now uses `>=`, matching the
