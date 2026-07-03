@@ -105,6 +105,9 @@ tool on its own.
 | `USER-GUIDE.md` | — | How a human walks it. |
 | `ARCHITECTURE.md` | — | Why it's built exactly this way, and what was deliberately left out. |
 | `TROUBLESHOOTING.md` | — | Install failures and agent non-response. Separate from the experience. |
+| `SYSTEM.md` | — | The whole system, end to end: three repos, one membrane, the lifecycle of a question. |
+| `AGENTS.md` | — | For an AI agent working *on* this repo — maintenance, not running the cycle. |
+| `ROADMAP.md` | — | How the docs stay true as the code moves — toward self-evolving documentation. |
 
 Three sealed layers plus the Void subsystem. Everything that once tried to *run* the
 cycle without a human has been removed — see ARCHITECTURE.md, "What is not here."
@@ -120,6 +123,9 @@ One membrane, three repos — each holds one part and only that part:
 | [5qln/Idk](https://github.com/5qln/Idk) | **The practice.** This repo — `/idk`, the gate-enforced cycle a human walks with an agent. Trails stay here, private. |
 | [5qln/Idk-commons](https://github.com/5qln/Idk-commons) | **The transport.** `trail-commons` — strips a finished cycle to X and ∞0′, gates it, and carries it to the commons only after the human attests. |
 | [5qln/questions](https://github.com/5qln/questions) | **The commons of record.** Questions only, CC0, no authors. One person's published question becomes another person's starting point. |
+
+For the full picture — how a question moves through all three, what crosses the
+membrane and what never does, with a diagram — see [`SYSTEM.md`](SYSTEM.md).
 
 ---
 
