@@ -192,5 +192,33 @@ Ordered; each phase gated by §2's criterion (does it make corruption harder?).
 
 ---
 
+## 7. Landed — the chain's two mouths (2026-07-03)
+
+Two intake events shipped, each slotting into this frame at a named point:
+
+- **External-cycle intake** ([`INTAKE.md`](INTAKE.md), [`scripts/intake.py`](scripts/intake.py)).
+  Cycles walked outside the agent enter the same trail through the same gates —
+  at **scale 0 of §3's window**: every phase attested, and intake's window
+  tracks `/idk`'s, never exceeds it. This widens the chain's *mouth* (what can
+  reach the trail) without widening the *window* (how much runs between
+  attestations). §2's criterion, applied decision-by-decision in
+  `INTAKE.md` §8 and enforced in `tests/test_intake.py`: no decision makes any
+  L-code easier; the halt-on-silence rule makes L2 harder than the status quo.
+- **K-sheets** ([`KSHEETS.md`](KSHEETS.md), [`scripts/ksheet.py`](scripts/ksheet.py)).
+  The honest substrate for §1 Axis 2's closed feed. "The `B''` of a Chat cycle
+  becomes the `∞0'` input of a Memory cycle" needed a carrier that does not
+  smuggle attestation across sessions — a K-sheet is that carrier: material
+  recompiled as register-marked K, disjoint from surfaces by construction
+  (a sheet forbids the seal a surface requires). When P3 feeds signature into
+  the interior and P4 expresses the cell across domains, K-sheets are the
+  form the fed context takes — ground the machine can hold without claiming
+  it is current.
+
+Both were gated by §2 before landing; neither moves §4's invariants — no
+sheet or intake record starts `S`, crosses the commons membrane on its own,
+or touches the sealed floor.
+
+---
+
 *The Codex is frozen so the fractal can be free. ∞0 opens every window; the
 immune system guards every step; base is the ground we decompress from.*
