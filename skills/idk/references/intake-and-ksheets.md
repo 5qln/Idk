@@ -38,7 +38,12 @@ gate machine in an isolated state dir. Your discipline:
 - the attestation is the human's typed `yes`, per phase, each naming the
   corruption it guards (L2 / L2 / L2·L4 / L4 / V∅);
 - publish stays preview-only; `--confirm` is the human's act at the
-  trail-commons membrane, never yours.
+  trail-commons membrane, never yours;
+- every `--answers` compile is marked scribe-compiled, on the surface and in
+  the record — do not try to make it look interactive; the marker keeps the
+  recording hand visible;
+- declare any K-sheets that were in your context with `--context-sheet NAME`
+  — omitting a loaded sheet is a false record.
 
 The archived record is byte-compatible with `/idk` cycles ([trail format](cycle-trail-format.md));
 an `intake` key carries provenance (source type, source path, surface path,

@@ -2,9 +2,11 @@ name: seal
 
 on: [push, pull_request]
 
-# Two gates. (1) The Codex seal is the repo's identity: every push must carry
-# the byte-identical 217-byte Codex. (2) Form checks: scripts compile, the
-# tests pass, and no SKILL.md reference link is dangling. Form, never life.
+# Three gates. (1) The Codex seal is the repo's identity: every push must
+# carry the byte-identical 217-byte Codex. (2) Form checks: scripts compile,
+# the tests pass, and no SKILL.md reference link is dangling. (3) The round
+# trip: the intake selftest with the Idk-commons transport live, and the
+# membrane gate over the exact publish bytes. Form, never life.
 
 permissions:
   contents: read

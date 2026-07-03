@@ -129,6 +129,13 @@ else), and — when Idk-commons is installed — a parse of the record by the
 transport's own `parse_archive_entry`. Any failure names the drift. The same
 proof runs in the test suite (`tests/test_intake.py`) on every change.
 
+The transport stage does not rely on a local install: CI's `round-trip` job
+(`.github/workflows/seal.yml`) fetches Idk-commons on every push and PR,
+runs the selftest with the transport live, and runs the membrane gate over
+the exact bytes intake would hand to publish. The claim is not "the round
+trip holds when the transport happens to be present" — it is verified
+end to end, cross-repo, on every change.
+
 ## 7. Using it
 
 ```bash
