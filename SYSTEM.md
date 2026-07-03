@@ -137,10 +137,11 @@ The most important thing to know before editing anything here:
   ground, not the ground.
 
 Confusing the two — editing the ground to fit the standing — is how a living
-language quietly becomes a dead one. Every automated or agent-driven change in
-this system stays strictly on the free side of this line. The roadmap for making
-the free layer *self-maintaining* is [`ROADMAP.md`](ROADMAP.md); its first rule
-is this section.
+language quietly becomes a dead one. Every self-calibrating loop in this system
+runs *inside* the sealed ground and never rewrites it. That is the first
+invariant of [`ROADMAP.md`](ROADMAP.md), which lays out the fractal —
+self-evolving direction — the 25 commutations run as a loop with a widening
+human-input window.
 
 ---
 
@@ -184,7 +185,7 @@ is this section.
 - **You are a human who wants to walk a cycle** → [`USER-GUIDE.md`](USER-GUIDE.md), then type `/idk`.
 - **You are an agent working *on* one of these repos** → the `AGENTS.md` in that repo. (Operating the cycle is a different job — that is `skills/idk/SKILL.md`.)
 - **You want the reasoning behind the shape** → each repo's `ARCHITECTURE.md`.
-- **You want to know how the docs stay true over time** → [`ROADMAP.md`](ROADMAP.md).
+- **You want the direction of travel** — the fractal run as a self-calibrating loop → [`ROADMAP.md`](ROADMAP.md).
 
 ---
 

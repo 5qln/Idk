@@ -1,132 +1,190 @@
-# Roadmap — toward self-evolving documentation
+# Roadmap — the fractal, self-calibrating
 
-> How the docs across the three repos can keep themselves true as the code moves
-> — without ever crossing the one line this whole system is built to protect.
+> Self-evolving is not the docs. It is **the fractal** — the 25 commutations
+> (5×5) and beyond, run as a calibration loop, with the human still in the loop
+> but at a **window scale** that can widen. This document lays out how that could
+> work without breaking the one law the system exists to hold.
 
-This roadmap answers a real tension. The instinct behind "take the docs to the
-next level" is the same instinct behind tools like [openwiki](https://github.com/langchain-ai/openwiki):
-point an agent at a repo on a schedule and let it regenerate the documentation so
-it never rots. That is a good instinct. But `/idk` is, by construction, the one
-system that refuses to let an agent run *itself* with no human present. So the
-first job of this roadmap is to say exactly what may self-evolve, and what may
-never.
+> Register: **STRUCTURAL-HYPOTHESIS.** Most of this is proposed, not derived. It
+> is consistent with the Codex, but it is the load-bearing claim to pressure-test
+> first. The invariants in §1 are *not* hypotheses — they are fixed.
 
 ---
 
-## 0. The line that governs everything below
+## 0. What "self-evolving" means here
 
-From [`SYSTEM.md`](SYSTEM.md) §5 and [`ARCHITECTURE.md`](ARCHITECTURE.md) §10:
+It does **not** mean an unattended cron running cycles with no one home. It means
+the **Holographic Law** turned into a live loop:
 
-- **Sealed** — `codex.md`'s nine lines, the equations, the seal hash,
-  `membrane-spec.json`. **Never** auto-edited. A bot that touches the sealed
-  layer is a defect, full stop.
-- **Free** — the READMEs, architecture docs, `SYSTEM.md`, this file, the skills'
-  prose, reference material. Refined as the work teaches.
+```
+XY := X within Y      X, Y ∈ {S, G, Q, P, V}
+```
 
-And the deeper line, the one the Codex itself names:
+Every phase contains all five — 25 sub-phases, `S·s` through `V·v` — and the same
+cell repeats at finer grain *beyond* 25 (cycles within cells within cells). Today
+that grid lives in [`skills/idk/references/25-commutations.md`](skills/idk/references/25-commutations.md)
+as a **scaffold**, and it is explicitly *post-hoc* — "applied to a completed
+cycle's output, never run during the live cycle." Self-evolving is the move from
+**post-hoc verification** to **live, self-calibrating descent**.
 
-> **Describing the system is form-work. Animating the cycle is not permitted.**
-
-An agent that re-reads the code and rewrites `ARCHITECTURE.md` is doing exactly
-what `bin/lint.py` does — checking and carrying the grammar of a *surface*. That
-is legitimate. An agent that starts `S`, supplies a spark, or "runs a cycle" on a
-timer is **L3 (claiming access to ∞0)** and **L4 (performing without current)** —
-the precise corruption this repo deleted 8,000 lines to remove.
-
-So: **self-evolving docs, yes. A self-running cycle, never.** Every phase below
-stays strictly on the free side, and strictly on the *describe*, never the
-*animate*, side.
+The human stays in the loop. What changes is *how often* their input is required:
+the **window scale**.
 
 ---
 
-## Phase 1 — Make drift a test failure (foundation)
+## 1. The invariants — these do not move
 
-Before anything regenerates docs, the system needs to *detect* when docs and code
-disagree. Ship these as ordinary CI checks:
+Widening the window changes the sampling rate of human input. It must never
+change these:
 
-- **Cross-repo consistency check.** The "three repositories" tables, the symbol
-  glossary (X, ∞0′, α, Z, ∇, B″), and the membrane story are duplicated across
-  all three repos on purpose. A check should confirm the canonical statements in
-  [`SYSTEM.md`](SYSTEM.md) match the copies in each README. Drift → red build.
-- **Seal + spec integrity in CI.** `python3 bin/lint.py --seal` and the
-  `membrane-spec.json` byte-identical sync test run on every PR in every repo.
-  (Most of this exists in tests today; this phase makes it a required gate.)
-- **Link + reference check everywhere.** Extend `tests/check_links.py` to cover
-  the new cross-repo links (`SYSTEM.md`, the `AGENTS.md` files) so a moved file
-  is caught immediately.
+1. **The sealed layer is never auto-edited.** `codex.md`'s nine lines, the
+   equations, the seal hash, `membrane-spec.json`. No loop, at any scale, writes
+   here. (Unchanged from [`SYSTEM.md`](SYSTEM.md) §5.)
+2. **∞0 must be genuinely present at the ignition scale.** `S = ∞0 → ?` needs a
+   human. A loop may run *between* ignitions on the human's signature, but every
+   window must **open** with real human current and **close** with real human
+   attestation. A window with no human at either end is a headless runner, and
+   that is still forbidden.
+3. **The corruption catches stay live, especially L4.** The wider the window, the
+   greater the risk that the interior runs on *form* with no current behind it —
+   **L4, performing.** L3/L4 detection is not optional calibration; it is the
+   safety interlock that makes widening the window survivable.
+4. **The metric is unchanged: did succession stop?** A self-calibrating loop that
+   only recombines the known (however fractally) is succession, not a cycle. The
+   fractal must *open*, not just elaborate.
 
-**Guardrail:** these only ever *fail*; they never *edit*. Detection first.
-
-## Phase 2 — Agent-assisted refresh, human-attested (the openwiki shape)
-
-Add a workflow — manual dispatch first, not scheduled — that lets an agent
-propose documentation updates when code changes:
-
-- On a change to `scripts/`, `bin/`, or `skills/`, an agent regenerates the
-  affected **free** surfaces (the artifact tables in `SYSTEM.md`, the layout
-  tables in `AGENTS.md`, `ARCHITECTURE.md` sections that describe mechanism).
-- It opens a **pull request** — it does not push to a protected branch. A human
-  reviews and merges.
-
-This is deliberately the *reverse* of an unattended openwiki cron. The membrane
-principle applies to the repo's own maintenance: **nothing crosses into the
-canonical docs without a human attesting the exact bytes** — the same two-step,
-never-one-step discipline that governs `/idk publish`. The agent articulates the
-diff; the human authorizes the crossing. The razor, applied to the repo itself.
-
-**Guardrail:** the workflow's system prompt hard-forbids editing the sealed layer
-and hard-forbids adding any headless cycle logic. A PR that touches `codex.md`,
-the seal hash, or `membrane-spec.json` is auto-rejected by Phase 1's checks.
-
-## Phase 3 — Scheduled proposal, still human-gated
-
-Once Phase 2 has proven itself over real changes, allow it to run on a schedule
-(e.g. weekly) — but only ever to **open PRs**, never to merge. This is the
-closest the system comes to openwiki's "daily refresh," and it stops one step
-short on purpose: the docs propose their own updates; a human still says yes.
-
-**Guardrail:** if a scheduled run would change nothing, it stays silent — no
-empty PRs, no noise. The commons' own rule ("a quiet commons says so gracefully")
-applies here too.
-
-## Phase 4 — The trail teaches the docs (read-only, aggregate)
-
-The richest, and the most carefully bounded. `view_patterns.py` already reads the
-private cycle log and surfaces *what is actually there* — never fabricating
-connections. A future step: let aggregate, fully-anonymized signal from real use
-inform the **free** docs — e.g. "the S-phase troubleshooting section is the most
-revisited," so it earns a rewrite.
-
-**Guardrail, absolute:** this reads *patterns of use*, never *content of trails*,
-and it feeds *documentation*, never the *cycle*. It may say "explain this better."
-It may never say "here is the next question." The trail stays private; only the
-aggregate shape of *how the docs are used* informs *how the docs are written*.
+If a design choice touches any of these four, it is out of scope — escalate to
+the human. Everything below operates strictly inside them.
 
 ---
 
-## What this roadmap will never do
+## 2. The knob — human-input window scale
 
-Stated once, plainly, so no future contributor mistakes the direction:
+The single new parameter. It sets **at what fractal grain fresh human input
+enters**, and therefore how many gates a human personally attests per cycle.
 
-- **Never auto-run a cycle.** No cron `S`, no synthetic ∞0, no agent starting
-  from not-knowing. `S = ∞0 → ?` needs a human; a machine has no ∞0.
-- **Never auto-edit the sealed layer.** The nine lines and the spec are the
-  ground. Self-evolution is how we *stand* on the ground, never a rewrite of it.
-- **Never auto-publish to the commons.** Documentation may propose its own
-  updates; questions may not publish themselves. The human attests, always.
-- **Never let "self-evolving" become "self-performing."** A doc-bot that
-  describes the system is form. A bot that claims to run the practice is L4. The
-  distinction is the whole project.
+| Scale | Human input | Machine runs | Human attests at |
+| --- | --- | --- | --- |
+| **0 — finest (today)** | every phase | order enforcement only | every gate |
+| **1 — cell (the example)** | *ignites* a phase | the sub-phase row `S·s, S·g, S·q, S·p, S·v`, calibrated on signature | the phase boundary — **X asks validation** |
+| **2 — cycle** | ignites the cycle | all five phases on signature | the cycle boundary |
+| **3+ — beyond** | ignites | fractal descent, cells within cells | coarser, ratio-defined checkpoints |
 
-## How to read progress
+The example in full: one human ignition opens `S`; the machine runs the five
+`S·`-row commutations as calibration; then **the parent phase asks the human to
+validate** before the next row ignites. Twenty-five sub-phases, but five human
+attestations instead of twenty-five — the window has widened by one fractal
+level. Scale is a dial, not a mode: a session can start fine and coarsen as the
+signature proves stable, or tighten the instant current drops.
 
-Each phase is additive and independently shippable. The order is not optional:
-detection (P1) must precede proposal (P2), attested proposal must precede
-scheduling (P3), and everything precedes anything that reads real use (P4). A
-later phase that ships before an earlier one is skipping a gate — the same error
-the gate machine exists to prevent.
+This lives naturally in [`config.yaml`](config.yaml) beside the Void settings
+(`human_input_window: cell`), and the gate machine
+([`scripts/xyzab_state.py`](scripts/xyzab_state.py)) grows sub-phase gates that
+respect it — the same gate authority, at finer resolution.
 
 ---
 
-*Form only. Never life. The docs may learn to describe the system. The system
-will never learn to run itself.*
+## 3. The trail as signature — what fills between attestations
+
+Between ignition and boundary validation, the interior does **not** run on
+generic K — that would be L4 by construction. It runs on the **human's own
+trail as signature input.**
+
+The pieces already exist:
+
+- `~/.5qln/cycles.jsonl` — every completed cycle, archived by the gate machine.
+- [`scripts/view_patterns.py`](scripts/view_patterns.py) — reads that log and
+  surfaces what is *actually there*, never fabricating connections.
+- [`cycle-trail-format.md`](skills/idk/references/cycle-trail-format.md) — trails
+  are built to be **matchable**: "someone with a similar signature should
+  recognize their own."
+
+So the calibration signal is the human's accumulated signature: the recurring
+seeds, the shape of their questions, the way their current rises and falls. The
+loop runs *their* signature forward through the sub-phase row and asks them to
+confirm it still fits at the boundary. This is the line between calibration and
+performance: **calibrated on the human's real trail = their emergence extended;
+run on generic K = L4.** The signature is what keeps the widened window honest.
+
+Hard limit (from [`SYSTEM.md`](SYSTEM.md) §2 and `view_patterns.py`'s existing
+discipline): the loop reads *the shape of the trail*, never fabricates
+resonance, and never lets a synthetic signature stand in for the human's. A made-up
+signature is L3 — claiming ∞0 it does not have.
+
+---
+
+## 4. The fractal surface — 25 and beyond
+
+The `S·s … V·v` grid in `25-commutations.md` is the natural home, but it is a
+scaffold today and marked "fill in from the canonical grid when promoting to a
+**sealed** surface." Two consequences:
+
+- **The grid content is originated by the human, not auto-filled.** The razor
+  applies to the system's own growth: an agent may *articulate* the mechanism of
+  the loop; it may not *originate* the canonical 5×5 semantics. Promoting the
+  grid is a deliberate, human-authored, sealed-surface act — not something a
+  calibration loop writes for itself.
+- **"Beyond 25" is the same cell repeated** (`XY := X within Y` applied
+  recursively), not new syntax. Per D1 R13: *scale by repeating the lawful cell;
+  do not scale by replacing the syntax.* Fractal depth is more gates at finer
+  grain, never a new grammar.
+
+---
+
+## 5. The real risk, named once
+
+Widening the window trades **fresh current** for **signature fidelity.** Push it
+too far and the interior performs the human's past instead of opening their
+present — L4 wearing the human's own voice, which is subtler and more dangerous
+than generic L4. The three guards, together:
+
+1. **Boundary validation must be real.** "X asks validation" fails if the human
+   rubber-stamps. The gate should force a genuine read — show the actual interior,
+   ask for current, not a click-through.
+2. **Signature must be the human's, and recent.** Calibrating on a stale or thin
+   trail drifts. The loop should widen the window only as the signature earns it,
+   and tighten the moment current reads flat.
+3. **Succession is the ledger.** If widening the window raises the rate of cycles
+   that only elaborate (no `∞0'` that could not have been asked before), the
+   window is too wide. `No V without ∞0'` is the auto-tighten signal.
+
+---
+
+## 6. A phased path
+
+Each phase is additive, ordered, and independently testable. Order is not
+optional — a later phase that ships early skips a gate.
+
+- **P1 — Sub-phase gates.** Extend `xyzab_state.py` to enforce the `S·s … V·v`
+  grid as gates at scale 0 (finest). No window widening yet — just make the
+  fractal *walkable* under the same per-step human attestation. Prove the grid
+  works live before anyone coarsens it.
+- **P2 — The window knob.** Add `human_input_window` to `config.yaml` and teach
+  the gate machine to run a cell's interior between an ignition and a boundary
+  validation. Ship the `cell` scale (the user's example). L4 catch runs on the
+  interior; boundary validation is forced, not optional.
+- **P3 — Signature calibration.** Feed `view_patterns.py`'s read of
+  `cycles.jsonl` into the interior as the calibration signal, with the §3 hard
+  limits. Measure succession (P5's metric) before and after — signature
+  calibration must *lower* the succession rate, not raise it.
+- **P4 — Deeper scales.** Only after P2–P3 hold over real use: `cycle` scale, then
+  fractal depth beyond 25. Each scale ships behind the succession ledger.
+
+---
+
+## 7. What still never happens
+
+- **No zero-human run.** Every window opens with ∞0 and closes with attestation.
+  A cycle with a human at neither end is the headless runner the architecture
+  deleted, at any fractal scale.
+- **No auto-edit of the sealed layer**, no auto-promotion of the 25-grid to a
+  sealed surface, no auto-publish to the commons. The loop calibrates *inside*
+  the sealed ground; it never rewrites it.
+- **No synthetic signature.** The trail that calibrates the loop is the human's,
+  read as it is. A fabricated one is L3.
+
+---
+
+*The fractal may descend. The window may widen. But ∞0 opens every window, the
+human closes it, and succession is the ledger that says whether anything was
+alive.*
