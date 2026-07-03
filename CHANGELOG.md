@@ -6,6 +6,17 @@ not (yet) use SemVer — the Codex seal is the identity, not a version number.
 
 ## [Unreleased]
 
+### Added
+- **External-cycle intake** (`scripts/intake.py`, `INTAKE.md`,
+  `skills/intake/SKILL.md`, `tests/test_intake.py`): compiles a cycle walked
+  outside the agent (notebook, walk, conversation, dream, transcript) into
+  the same trail, surface form, and membrane as `/idk`-walked cycles. The
+  tool compiles; the human decodes — every phase output is typed and attested
+  by the human, form is checked by the existing `decoding.py`, sequence by
+  the existing gate machine (in an isolated state dir), the surface by the
+  existing `bin/lint.py`, and publish is delegated to Idk-commons
+  preview-only. `intake.py selftest` is the executable round-trip proof.
+
 ### Fixed
 - Off-by-one in the L4 detector: the cron watchdog now uses `>=`, matching the
   inline check (previously `>`).
