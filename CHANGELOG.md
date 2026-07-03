@@ -24,6 +24,15 @@ not (yet) use SemVer — the Codex seal is the identity, not a version number.
   fields and the ∞0 symbol, and lives outside the trail. Serves the other
   half of the One Law: `A = K` — the agent's ground, prepared in the
   language's own shapes.
+- Intake provenance, from external review inputs (IDK-Repo-Review v1.0):
+  scribe-path compiles are marked on the surface and in the record
+  (`mode: scribe`), each record carries a non-identifying session
+  fingerprint, and K-sheets in context are declared via `--context-sheet`
+  and recorded (`ksheets_in_context`) — the KQ-to-X leak becomes auditable.
+  A `round-trip` CI job runs the intake selftest with the transport stage
+  live against Idk-commons and the membrane gate over the exact publish
+  bytes (closes the review's Input 5). The review's Input 1 (adapter
+  key-set guard) was already covered by `test_adapter_output_has_no_phase_fields`.
 - The two intake events woven into the documentation system: a reference page
   for operating agents (`skills/idk/references/intake-and-ksheets.md`), rows
   in `SYSTEM.md`'s artifact index, and `ROADMAP.md` §7 placing them in the

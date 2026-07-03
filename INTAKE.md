@@ -155,6 +155,23 @@ conducts the interview conversationally, records the human's words verbatim,
 and never fills a field or defaults an attestation. See
 [`skills/intake/SKILL.md`](skills/intake/SKILL.md).
 
+The trail makes the compile's shape auditable, because no tool can make it
+verifiable:
+
+- a scribe-path compile is **marked on the surface itself** ("compiled via
+  the scribe path — review every field as the human's verbatim words") and
+  in the record (`mode: scribe`), so a recording hand can never look like a
+  live interview;
+- each record carries a **session fingerprint** — a non-identifying hash
+  (no name, no machine, no IP) that ties one cycle to one compile, for the
+  human's own audit of their trail;
+- K-sheets that were in context during the walk are **declared** with
+  `--context-sheet NAME` and recorded (`ksheets_in_context`) — so if a
+  cycle's X later looks like a sheet's KQ, the trail shows what ground the
+  cycle stood on. Declared, not detected: the guard against the KQ-to-X
+  leak stays the skill's discipline; the record makes it reviewable after
+  the fact.
+
 ## 8. What this cannot promise — said plainly
 
 A surface compiled here is form-correct and human-attested. It is not

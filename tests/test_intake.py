@@ -207,3 +207,60 @@ def test_surface_never_leaves_state_dirs(tmp_path):
     _, out, _ = compile_scripted(tmp_path)
     surface = out.read_text(encoding="utf-8")
     assert intake.decoding.CODEX_HASH in surface
+
+
+# ── provenance (review inputs 2-4) ───────────────────────────────────────
+
+def test_scribe_compile_is_marked_and_fingerprinted(tmp_path):
+    import re
+    record, out, _ = compile_scripted(tmp_path)
+    assert record["intake"]["mode"] == "scribe"
+    assert re.fullmatch(r"[0-9a-f]{16}", record["intake"]["session_fingerprint"])
+    assert "scribe path" in out.read_text(encoding="utf-8")
+
+
+def test_adversarial_scribe_fill_is_visible_not_invisible(tmp_path):
+    # An agent that fills a field the human left blank passes the form check —
+    # no tool can read minds, and one that claimed to would be L3. What the
+    # system CAN do is refuse to let the scribe path look like an interactive
+    # one: the surface names itself scribe-compiled and tells the human to
+    # review every field as their verbatim words. This test pins that the
+    # mitigation is present exactly where the drift would hide.
+    answers = scripted_answers()
+    answers["fields"]["S"]["X"] = "A question the agent manufactured?"
+    record, out = intake.compile_cycle(
+        raw=None, state_dir=tmp_path / "g", out=tmp_path / "s.md",
+        ask=None, say=lambda *_: None, answers=answers,
+        log=tmp_path / "cycles.jsonl")
+    surface = out.read_text(encoding="utf-8")
+    assert "scribe path" in surface and "verbatim" in surface
+    assert record["intake"]["mode"] == "scribe"
+
+
+def test_interactive_compile_is_marked_interactive(tmp_path):
+    fields = scripted_answers()["fields"]
+    feed = []
+    for phase in "SGQPV":
+        for key in intake.PHASE_FIELDS[phase]:
+            if key in fields[phase]:
+                feed.append(fields[phase][key])
+        feed.append("yes")
+    it = iter(feed)
+    record, out = intake.compile_cycle(
+        raw=None, state_dir=tmp_path / "g", out=tmp_path / "s.md",
+        ask=lambda _p: next(it), say=lambda *_: None, answers=None,
+        log=tmp_path / "cycles.jsonl")
+    assert record["intake"]["mode"] == "interactive"
+    assert "scribe path" not in out.read_text(encoding="utf-8")
+
+
+def test_context_sheets_recorded_for_audit(tmp_path):
+    record, out = intake.compile_cycle(
+        raw=None, state_dir=tmp_path / "g", out=tmp_path / "s.md",
+        ask=None, say=lambda *_: None, answers=scripted_answers(),
+        log=tmp_path / "cycles.jsonl",
+        context_sheets=["the-throughline-c78e9bdb"])
+    assert record["intake"]["ksheets_in_context"] == ["the-throughline-c78e9bdb"]
+    # declared, not detected — absent declaration records an empty list
+    record2, _, _ = compile_scripted(tmp_path / "second")
+    assert record2["intake"]["ksheets_in_context"] == []
