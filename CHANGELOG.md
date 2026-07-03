@@ -16,6 +16,14 @@ not (yet) use SemVer — the Codex seal is the identity, not a version number.
   the existing gate machine (in an isolated state dir), the surface by the
   existing `bin/lint.py`, and publish is delegated to Idk-commons
   preview-only. `intake.py selftest` is the executable round-trip proof.
+- **K-sheets** (`scripts/ksheet.py`, `KSHEETS.md`, `skills/ksheet/SKILL.md`,
+  `tests/test_ksheet.py`): the second intake event — arbitrary material
+  compiled into in-language *context* (K-side, register-marked, unverified,
+  never a cycle). Structurally disjoint from compiled surfaces: a sheet
+  forbids the Codex seal a surface requires, refuses all cycle footer
+  fields and the ∞0 symbol, and lives outside the trail. Serves the other
+  half of the One Law: `A = K` — the agent's ground, prepared in the
+  language's own shapes.
 
 ### Fixed
 - Off-by-one in the L4 detector: the cron watchdog now uses `>=`, matching the

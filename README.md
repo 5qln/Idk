@@ -99,6 +99,7 @@ tool on its own.
 | `scripts/archive_cycle.py` | **Archiver** | Captures the completed trail before reset, appends to `~/.5qln/cycles.jsonl`. One JSON line per cycle. |
 | `scripts/view_patterns.py` | **Viewer** | Reads the cycle log. Surfaces seeds, questions, and cycle detail that are actually there — never fabricates connections. |
 | `scripts/intake.py` | **Intake** | Compiles a cycle walked *outside* the agent — notebook, walk, conversation, dream — into the same trail, through the same gates. The tool compiles; the human decodes. See [`INTAKE.md`](INTAKE.md). |
+| `scripts/ksheet.py` | **K-Sheets** | Compiles any material — articles, notes, logs — into in-language *context* for sessions. K-side, unverified by register, never a cycle. See [`KSHEETS.md`](KSHEETS.md). |
 | `void-posture.md` | **Void Posture** | Entrance ritual: fragment collection, mirroring, crystallization. Also installed as reference. |
 | `scripts/idk_state.py` | **Void Engine** | Buffer state engine — tracks fragments, enforces Void discipline. |
 | `scripts/idk_tick.py` | **Void Watchdog** | Cron heartbeat that monitors Void sessions for timeout and L4 risk. Watches, never drives. |
@@ -106,6 +107,7 @@ tool on its own.
 | `USER-GUIDE.md` | — | How a human walks it. |
 | `ARCHITECTURE.md` | — | Why it's built exactly this way, and what was deliberately left out. |
 | `INTAKE.md` | — | How externally-walked cycles enter the chain, and the line the intake tool cannot cross. |
+| `KSHEETS.md` | — | The second intake event: the known compiled into the language — why the razor inverts on the K side, and the register that keeps it lawful. |
 | `TROUBLESHOOTING.md` | — | Install failures and agent non-response. Separate from the experience. |
 | `SYSTEM.md` | — | The whole system, end to end: three repos, one membrane, the lifecycle of a question. |
 | `AGENTS.md` | — | For an AI agent working *on* this repo — maintenance, not running the cycle. |

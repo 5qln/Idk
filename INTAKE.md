@@ -3,6 +3,11 @@
 How a cycle walked outside the agent enters the chain, and — just as
 important — what the tool that carries it in is never allowed to do.
 
+> Intake is one of **two** separate intake events. This one is for cycles
+> that genuinely happened — attested, chain-bound. For compiling arbitrary
+> material into digestible, in-language *context* (no cycle claimed, no
+> attestation, K-side), see [`KSHEETS.md`](KSHEETS.md).
+
 ---
 
 ## 1. The gap
