@@ -107,7 +107,7 @@ tool on its own.
 | `TROUBLESHOOTING.md` | — | Install failures and agent non-response. Separate from the experience. |
 | `SYSTEM.md` | — | The whole system, end to end: three repos, one membrane, the lifecycle of a question. |
 | `AGENTS.md` | — | For an AI agent working *on* this repo — maintenance, not running the cycle. |
-| `ROADMAP.md` | — | The fractal, self-calibrating: the 25 commutations run as a loop with a widening human-input window. |
+| `ROADMAP.md` | — | The fractal, self-evolving — decompressed from base: the 25 lenses, the cell across four domains, the immune-system evolution criterion. |
 
 Three sealed layers plus the Void subsystem. Everything that once tried to *run* the
 cycle without a human has been removed — see ARCHITECTURE.md, "What is not here."

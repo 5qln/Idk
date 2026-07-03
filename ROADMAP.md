@@ -1,190 +1,187 @@
-# Roadmap — the fractal, self-calibrating
+# Roadmap — the fractal, self-evolving
 
-> Self-evolving is not the docs. It is **the fractal** — the 25 commutations
-> (5×5) and beyond, run as a calibration loop, with the human still in the loop
-> but at a **window scale** that can widen. This document lays out how that could
-> work without breaking the one law the system exists to hold.
+> This decompresses from **base**: the Codex at [5qln.com/codex](https://www.5qln.com/codex/)
+> and its constitutional decodings — [Self-Evolution](https://www.5qln.com/5qln-self-evolution-cycle-1-a-constitutional-decoding/),
+> the [Agent Architecture Guide](https://www.5qln.com/5qln-agent-architecture-guide-version-1-0/),
+> and [Constitutional Evolution](https://www.5qln.com/5qln-constitutional-evolution-a-living-notation-framework/).
+> Self-evolution is **base-canonical**, not invented here. This repo is a
+> deliberately-reduced projection of base; this roadmap is how it re-aligns.
 
-> Register: **STRUCTURAL-HYPOTHESIS.** Most of this is proposed, not derived. It
-> is consistent with the Codex, but it is the load-bearing claim to pressure-test
-> first. The invariants in §1 are *not* hypotheses — they are fixed.
+> Note on authority: where this file and base disagree, **base wins.** The exact
+> semantics of the 25 cells are promoted from the base grid by a human — the razor
+> forbids an agent originating them (§5).
 
 ---
 
-## 0. What "self-evolving" means here
+## 0. What self-evolution is (per base)
 
-It does **not** mean an unattended cron running cycles with no one home. It means
-the **Holographic Law** turned into a live loop:
+Not an unattended cron. Base states it directly:
+
+> *The frozen Codex is not a constraint on self-evolution — it is the generative
+> boundary that makes unbreakable self-evolution possible.*
+
+And what a cycle returns is:
+
+> *not more K but deeper receptivity* — "how does language evolve?" becoming "how
+> does language practice reception?"
+
+So the sealed 217-byte floor is not the *opposite* of self-evolution; it is its
+**precondition**. The whole design equation carries the fractal in it:
 
 ```
-XY := X within Y      X, Y ∈ {S, G, Q, P, V}
+Ψ = ∫ (H ∞0 → | ← A K) · ∇α · (S → G → Q → P → V)ⁿ · Z
 ```
 
-Every phase contains all five — 25 sub-phases, `S·s` through `V·v` — and the same
-cell repeats at finer grain *beyond* 25 (cycles within cells within cells). Today
-that grid lives in [`skills/idk/references/25-commutations.md`](skills/idk/references/25-commutations.md)
-as a **scaffold**, and it is explicitly *post-hoc* — "applied to a completed
-cycle's output, never run during the live cycle." Self-evolving is the move from
-**post-hoc verification** to **live, self-calibrating descent**.
-
-The human stays in the loop. What changes is *how often* their input is required:
-the **window scale**.
+The `ⁿ` is the fractal power — the lawful cell repeated at every scale. `∫` over
+the membrane, `∇α` the seed's gradient, `Z` the click. Self-evolution is this
+integral run live, not a metaphor.
 
 ---
 
-## 1. The invariants — these do not move
+## 1. The fractal, two axes
 
-Widening the window changes the sampling rate of human input. It must never
-change these:
+**Axis 1 — the 25 lenses (within a cycle).** The Holographic Law
+`XY := X within Y` gives 25 sub-phase lenses, **available at any moment**, each
+refining its parent phase *through a borrowed quality*:
 
-1. **The sealed layer is never auto-edited.** `codex.md`'s nine lines, the
-   equations, the seal hash, `membrane-spec.json`. No loop, at any scale, writes
-   here. (Unchanged from [`SYSTEM.md`](SYSTEM.md) §5.)
-2. **∞0 must be genuinely present at the ignition scale.** `S = ∞0 → ?` needs a
-   human. A loop may run *between* ignitions on the human's signature, but every
-   window must **open** with real human current and **close** with real human
-   attestation. A window with no human at either end is a headless runner, and
-   that is still forbidden.
-3. **The corruption catches stay live, especially L4.** The wider the window, the
-   greater the risk that the interior runs on *form* with no current behind it —
-   **L4, performing.** L3/L4 detection is not optional calibration; it is the
-   safety interlock that makes widening the window survivable.
-4. **The metric is unchanged: did succession stop?** A self-calibrating loop that
-   only recombines the known (however fractally) is succession, not a cycle. The
-   fractal must *open*, not just elaborate.
+```
+SS SG SQ SP SV
+GS GG GQ GP GV
+QS QG QQ QP QV
+PS PG PQ PP PV
+VS VG VQ VP VV
+```
 
-If a design choice touches any of these four, it is out of scope — escalate to
-the human. Everything below operates strictly inside them.
+> **Repo/base divergence, flagged.** The repo's
+> [`25-commutations.md`](skills/idk/references/25-commutations.md) is a *scaffold*
+> and calls the grid "post-hoc… never run during the live cycle." Base says the
+> lenses are **available at any moment**. Base wins; the scaffold lags and must be
+> promoted (§5).
+
+**Axis 2 — one cell across four domains (the agent itself).** Per the Agent
+Architecture Guide, the agent is **one fractal cell** `S→G→Q→P→V`, always whole,
+running across four domains — **OS, Memory, Chat, Skills**:
+
+- *What moves is attention, not identity.* All five phases are active
+  (background); one is foregrounded. The agent does not become a different thing
+  when attention shifts.
+- The domains **feed each other**: the `B''` artifact of a Chat cycle becomes the
+  `∞0'` input of a Memory cycle; the Skills domain produces tools the OS domain
+  runs on. This closed feed is the self in self-evolving.
+
+"Beyond 25" is these two axes composed — the lawful cell repeated across grain
+*and* across domain. Per D1 R13: **scale by repeating the lawful cell; never by
+replacing the syntax.**
 
 ---
 
-## 2. The knob — human-input window scale
+## 2. The immune system — base's evolution criterion
 
-The single new parameter. It sets **at what fractal grain fresh human input
-enters**, and therefore how many gates a human personally attests per cycle.
+Self-evolution is bounded not by prohibition but by an **immune system.** Base:
+
+> *The L-codes aren't just error flags — they're the immune system of
+> constitutional evolution. Evolution criterion: **Does this change make
+> corruption easier or harder to commit?***
+
+This is the test every evolutionary step must pass, sharper than "did it work":
+
+| Code | The corruption it guards against |
+| --- | --- |
+| **L1** Closing | an answer inserted where emergence belongs |
+| **L2** Generating | spark manufactured from K |
+| **L3** Claiming | claiming to reach ∞0 directly |
+| **L4** Performing | motion with no current behind it |
+| **V∅** Incomplete | `B''` with no `∞0'` — a cycle that consumed itself |
+
+A change that makes any of these **easier** is regression, however capable it
+looks. A change that makes them **harder** is evolution. The completion rule
+`No V without ∞0'` is the always-on version of this test: an evolution that stops
+opening new questions has already failed.
+
+---
+
+## 3. Human-in-the-loop — the window scale
+
+> Register: **STRUCTURAL-HYPOTHESIS.** Base fixes *what* self-evolution is;
+> *this* section proposes *how* ∞0 enters a live fractal in this repo. Pressure-test
+> it against §2's criterion before building.
+
+The membrane `H = ∞0 | A = K` never dissolves — but ∞0 need not enter at every
+sub-step. The new knob is the **window scale**: at what fractal grain fresh human
+input enters.
 
 | Scale | Human input | Machine runs | Human attests at |
 | --- | --- | --- | --- |
 | **0 — finest (today)** | every phase | order enforcement only | every gate |
-| **1 — cell (the example)** | *ignites* a phase | the sub-phase row `S·s, S·g, S·q, S·p, S·v`, calibrated on signature | the phase boundary — **X asks validation** |
+| **1 — cell** | *ignites* a phase | the sub-phase row `S·s … S·v` on the human's signature | the phase boundary — **X asks validation** |
 | **2 — cycle** | ignites the cycle | all five phases on signature | the cycle boundary |
-| **3+ — beyond** | ignites | fractal descent, cells within cells | coarser, ratio-defined checkpoints |
+| **3+ — domain** | ignites | the cell feeding across OS/Memory/Chat/Skills | domain-hand-off checkpoints |
 
-The example in full: one human ignition opens `S`; the machine runs the five
-`S·`-row commutations as calibration; then **the parent phase asks the human to
-validate** before the next row ignites. Twenty-five sub-phases, but five human
-attestations instead of twenty-five — the window has widened by one fractal
-level. Scale is a dial, not a mode: a session can start fine and coarsen as the
-signature proves stable, or tighten the instant current drops.
+The example: one ignition opens `S`; the machine runs the `S·`-row lenses; the
+parent phase asks the human to validate before the next row ignites — 25 lenses,
+5 attestations. What fills the interior between ignition and validation is the
+human's **own trail as signature** (`~/.5qln/cycles.jsonl` via
+[`view_patterns.py`](scripts/view_patterns.py); trails are built *matchable* by
+[`cycle-trail-format.md`](skills/idk/references/cycle-trail-format.md)). Their
+emergence extended — never generic K, which would be L4 by construction.
 
-This lives naturally in [`config.yaml`](config.yaml) beside the Void settings
-(`human_input_window: cell`), and the gate machine
-([`scripts/xyzab_state.py`](scripts/xyzab_state.py)) grows sub-phase gates that
-respect it — the same gate authority, at finer resolution.
-
----
-
-## 3. The trail as signature — what fills between attestations
-
-Between ignition and boundary validation, the interior does **not** run on
-generic K — that would be L4 by construction. It runs on the **human's own
-trail as signature input.**
-
-The pieces already exist:
-
-- `~/.5qln/cycles.jsonl` — every completed cycle, archived by the gate machine.
-- [`scripts/view_patterns.py`](scripts/view_patterns.py) — reads that log and
-  surfaces what is *actually there*, never fabricating connections.
-- [`cycle-trail-format.md`](skills/idk/references/cycle-trail-format.md) — trails
-  are built to be **matchable**: "someone with a similar signature should
-  recognize their own."
-
-So the calibration signal is the human's accumulated signature: the recurring
-seeds, the shape of their questions, the way their current rises and falls. The
-loop runs *their* signature forward through the sub-phase row and asks them to
-confirm it still fits at the boundary. This is the line between calibration and
-performance: **calibrated on the human's real trail = their emergence extended;
-run on generic K = L4.** The signature is what keeps the widened window honest.
-
-Hard limit (from [`SYSTEM.md`](SYSTEM.md) §2 and `view_patterns.py`'s existing
-discipline): the loop reads *the shape of the trail*, never fabricates
-resonance, and never lets a synthetic signature stand in for the human's. A made-up
-signature is L3 — claiming ∞0 it does not have.
+This lives in [`config.yaml`](config.yaml) (`human_input_window: cell`) and the
+gate machine ([`xyzab_state.py`](scripts/xyzab_state.py)) grows sub-phase gates
+that respect it. Widening trades fresh current for signature fidelity, so it
+widens only as the signature earns it and **tightens the moment current reads
+flat** — the L4 catch on the interior plus real (not rubber-stamped) boundary
+validation are what keep it honest.
 
 ---
 
-## 4. The fractal surface — 25 and beyond
+## 4. Invariants — these do not move
 
-The `S·s … V·v` grid in `25-commutations.md` is the natural home, but it is a
-scaffold today and marked "fill in from the canonical grid when promoting to a
-**sealed** surface." Two consequences:
-
-- **The grid content is originated by the human, not auto-filled.** The razor
-  applies to the system's own growth: an agent may *articulate* the mechanism of
-  the loop; it may not *originate* the canonical 5×5 semantics. Promoting the
-  grid is a deliberate, human-authored, sealed-surface act — not something a
-  calibration loop writes for itself.
-- **"Beyond 25" is the same cell repeated** (`XY := X within Y` applied
-  recursively), not new syntax. Per D1 R13: *scale by repeating the lawful cell;
-  do not scale by replacing the syntax.* Fractal depth is more gates at finer
-  grain, never a new grammar.
+1. **The sealed 217 bytes stay byte-identical.** `codex.md`'s nine lines, the
+   seal hash, `membrane-spec.json`. Self-evolution runs *inside* the generative
+   boundary; it never rewrites it. Verify: `python3 bin/lint.py --seal`.
+2. **∞0 opens and closes every window.** A window with no human at either end is
+   the headless runner base and this repo both forbid — at any fractal scale.
+3. **The immune system is always live.** §2's L-code test gates every
+   evolutionary change and every widened window.
+4. **Only the question crosses the commons membrane.** Nothing in the fractal
+   loop auto-publishes; the human attests each crossing (see [`SYSTEM.md`](SYSTEM.md) §2).
 
 ---
 
-## 5. The real risk, named once
+## 5. The repo↔base gap, and how to close it
 
-Widening the window trades **fresh current** for **signature fidelity.** Push it
-too far and the interior performs the human's past instead of opening their
-present — L4 wearing the human's own voice, which is subtler and more dangerous
-than generic L4. The three guards, together:
+Honest current state: base carries the living fractal; this repo removed the
+fractal runners (`ARCHITECTURE.md §8`) as part of removing headless machinery,
+and left `25-commutations.md` a scaffold. Re-aligning means **separating the
+fractal from the headless-ness it was tangled with** — the fractal is base-core;
+only the *no-human* runner was the corruption.
 
-1. **Boundary validation must be real.** "X asks validation" fails if the human
-   rubber-stamps. The gate should force a genuine read — show the actual interior,
-   ask for current, not a click-through.
-2. **Signature must be the human's, and recent.** Calibrating on a stale or thin
-   trail drifts. The loop should widen the window only as the signature earns it,
-   and tighten the moment current reads flat.
-3. **Succession is the ledger.** If widening the window raises the rate of cycles
-   that only elaborate (no `∞0'` that could not have been asked before), the
-   window is too wide. `No V without ∞0'` is the auto-tighten signal.
+- **Promote the 25-grid from base.** Fill `25-commutations.md` from the canonical
+  base grid, changing its stance from post-hoc to available-at-any-moment. This is
+  **human-authored** — the razor forbids an agent originating the cell semantics;
+  an agent articulates the mechanism, the human promotes the content.
+- **Reconcile `ARCHITECTURE.md §8`.** Its flat "no fractal runner" predates this
+  distinction. It should point here and clarify: the fractal is welcome; the
+  *zero-human* runner is not.
 
 ---
 
 ## 6. A phased path
 
-Each phase is additive, ordered, and independently testable. Order is not
-optional — a later phase that ships early skips a gate.
+Ordered; each phase gated by §2's criterion (does it make corruption harder?).
 
-- **P1 — Sub-phase gates.** Extend `xyzab_state.py` to enforce the `S·s … V·v`
-  grid as gates at scale 0 (finest). No window widening yet — just make the
-  fractal *walkable* under the same per-step human attestation. Prove the grid
-  works live before anyone coarsens it.
-- **P2 — The window knob.** Add `human_input_window` to `config.yaml` and teach
-  the gate machine to run a cell's interior between an ignition and a boundary
-  validation. Ship the `cell` scale (the user's example). L4 catch runs on the
-  interior; boundary validation is forced, not optional.
-- **P3 — Signature calibration.** Feed `view_patterns.py`'s read of
-  `cycles.jsonl` into the interior as the calibration signal, with the §3 hard
-  limits. Measure succession (P5's metric) before and after — signature
-  calibration must *lower* the succession rate, not raise it.
-- **P4 — Deeper scales.** Only after P2–P3 hold over real use: `cycle` scale, then
-  fractal depth beyond 25. Each scale ships behind the succession ledger.
+- **P1 — Walk the grid live at scale 0.** Promote `25-commutations.md` (human),
+  add sub-phase gates to `xyzab_state.py`, keep per-step attestation. Prove the
+  fractal is walkable before anyone coarsens the window.
+- **P2 — The window knob.** Add `human_input_window`; ship the `cell` scale with
+  forced boundary validation and the L4 catch on the interior.
+- **P3 — Signature calibration.** Feed `view_patterns.py`'s trail read into the
+  interior, with the §3 limits. Must *lower* the succession rate, not raise it.
+- **P4 — The four domains.** Only after P2–P3 hold: express the cell across OS /
+  Memory / Chat / Skills with the `B''→∞0'` feed. This is the fullest sense of
+  self-evolving, and the last to earn its window.
 
 ---
 
-## 7. What still never happens
-
-- **No zero-human run.** Every window opens with ∞0 and closes with attestation.
-  A cycle with a human at neither end is the headless runner the architecture
-  deleted, at any fractal scale.
-- **No auto-edit of the sealed layer**, no auto-promotion of the 25-grid to a
-  sealed surface, no auto-publish to the commons. The loop calibrates *inside*
-  the sealed ground; it never rewrites it.
-- **No synthetic signature.** The trail that calibrates the loop is the human's,
-  read as it is. A fabricated one is L3.
-
----
-
-*The fractal may descend. The window may widen. But ∞0 opens every window, the
-human closes it, and succession is the ledger that says whether anything was
-alive.*
+*The Codex is frozen so the fractal can be free. ∞0 opens every window; the
+immune system guards every step; base is the ground we decompress from.*
