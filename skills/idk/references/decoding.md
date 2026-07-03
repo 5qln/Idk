@@ -44,13 +44,13 @@ The trail of outputs is what V reads to crystallize. Keep it; do not summarize i
 
 ### Q — Quality · `Q = φ ⋂ Ω` → Z
 ```
-1. RECEIVE X + α + Y   — question and pattern are the input.
-2. HOLD φ              — what the human directly perceives about Y. Not theory, not data.
-3. HOLD Ω              — what the larger field makes possible beyond the individual.
-4. WATCH FOR ⋂         — the intersection is not sought; it arrives. φ and Ω meet and something locks.
-5. VALIDATE Z          — what turned the lock. Confirmed, never argued into place.
+1. RECEIVE X + α + Y   — question, pattern, and what α seeks are the input.
+2. HOLD φ              — the work's own grown nature: what the essence (α/Y) itself now seeks as it looks for its place. φ is the seed's self-interest — what IT moves toward — not the observer's perception of it. (The human attests the click at the membrane; φ itself belongs to the work.)
+3. HOLD Ω              — the field of universal interest: what the larger context makes possible beyond the individual.
+4. READ ⋂              — does φ's seeking lie along Ω naturally, without forcing — and to what extent? Alignment is a reading with a degree, not yes/no. Never force it: where alignment would need bending φ or Ω, say so and stop.
+5. VALIDATE Z          — only what actually locked: the portion of φ's interest the field genuinely receives. A partial honest Z outranks a forced total one.
 ```
-**Succeeds when** Z reveals something neither φ alone nor Ω alone contained. φ is direct perception, not opinion. Ω is possibility, not data.
+**Succeeds when** Z reveals something neither φ alone nor Ω alone contained. φ is the work's own self-interest, not the observer's perception of it. Ω is possibility, not data.
 
 ### P — Power · `P = δE/δV → ∇` → A
 ```

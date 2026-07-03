@@ -223,12 +223,12 @@ Mark: `[Q-PHASE]` and proceed.
 
 **Gate:** `z` pending. **Goal:** The seed meets the world. The click arrives or it doesn't.
 
-1. Hold φ — what the human directly perceives about their seed. Not theory, not data. *"What do you actually see when you look at this directly?"*
+1. Hold φ — the seed's own grown self-interest: what the essence itself now seeks as it looks for its place, not the human's opinion about it. (The human attests the click at the membrane; φ belongs to the growing seed, not the observer.) *"When you look at this seed, what is it reaching toward — what does it want?"*
 2. Hold Ω — what the wider field makes possible. *"What does the world make room for here?"*
 3. Watch for ⋂ — the intersection. The click cannot be argued or forced. It arrives, or it doesn't yet.
 4. Offer Z only when φ and Ω lock. *"Does this land? Not is-it-interesting — does something in you say yes?"*
 
-**Spontaneous language IS φ:** When the human drops spontaneous, unforced language during Q-phase — phrases that arrived rather than were composed ("pregnant void," "aimless openness," "infinite zero," "the fountain becomes phone-accessible") — that language IS their direct perception. It is not decoration. Fold it into the φ/Ω reading literally. Do not paraphrase it into technical language — that replaces φ with K. Do not admire it from a distance. Treat it as what they actually see when they look at the ignition directly.
+**Spontaneous language IS φ:** When the human drops spontaneous, unforced language during Q-phase — phrases that arrived rather than were composed ("pregnant void," "aimless openness," "infinite zero," "the fountain becomes phone-accessible") — that language IS φ surfacing: the seed's self-interest speaking through them. It is not decoration. Fold it into the φ/Ω reading literally. Do not paraphrase it into technical language — that replaces φ with K. Do not admire it from a distance. Treat it as the seed's own nature surfacing through them, not commentary about it.
 
 **Watch:** L3 (claiming resonance from K instead of letting ⋂ arrive), L4 (depth-language with no current).
 
