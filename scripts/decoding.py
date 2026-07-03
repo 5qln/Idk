@@ -408,6 +408,13 @@ def check(phase: str, text: str, seed_question: Optional[str] = None
 
 
 # ─── Changelog ──────────────────────────────────────────────────────────
+# 2026-07-03 (Conductor attestation — status, not behavior)
+#   · F4 promoted to CANONICAL. The G "NAME WHAT α SEEKS" step and the
+#     SEEKS/ALIGNMENT/EXTENT/VALUE_MAX/LIVENESS footer fields are no longer
+#     provisional — the Conductor attested them. No code changed; this records
+#     the promotion. They remain ahead of base /growth/ and the compiled Codex
+#     §2.2 (which lack interest-language) — the upstream surfaces are the ones
+#     to update. Provenance recorded per D1 R11. See references/c1-compiler.md.
 # 2026-06-12.2
 #   · LIVENESS added as an optional V footer field (0-10, range-checked
 #     in form only). The engine records the attestation; it never judges
@@ -424,7 +431,8 @@ def check(phase: str, text: str, seed_question: Optional[str] = None
 #     the seeking is the handoff Q aligns. (Conductor: "the seed that
 #     expressed itself as essence in Growth, now defined as self-interest."
 #     Grounded in /quality/'s φ "begins to seek its place"; note honestly:
-#     /growth/ itself does not use interest-language — this is the
-#     2026-06-12 refinement, marked for the Conductor's attestation.)
+#     /growth/ itself does not use interest-language — this was the
+#     2026-06-12 refinement, attested by the Conductor 2026-07-03 (see the
+#     top of this changelog).)
 #   · Footers + structural validator introduced. DEFINITE = form only;
 #     emergence stays ATTESTATION_REQUIRED.

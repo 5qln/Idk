@@ -132,21 +132,25 @@ present, the forced-Z twist, the degenerate gradient, ∞0'-alive-in-form). The
 remaining checklist items are human-side or not yet mechanized; this reference is
 the target if fuller enforcement is ever wanted.
 
-## Refinements pending attestation (F4)
+## Attested refinements (F4 — Conductor-attested 2026-07-03)
 
-`scripts/decoding.py` runs **ahead of the compiled base Codex** in two ways it
-marks honestly in its own changelog, and which await the Conductor's (the
-human's) attestation before being treated as canonical:
+`scripts/decoding.py` runs **ahead of the compiled base Codex** in two ways, both
+now **attested by the Conductor and canonical in this repo's D1/C1.** They remain
+consistent with the live pages; provenance is recorded here (per R11) so the
+promotion is never silent:
 
 - **G gains a step — "NAME WHAT α SEEKS."** The essence carries a direction; its
   seeking is the handoff Q aligns. Grounded in /quality/'s φ "begins to seek its
-  place," but `decoding.py` notes plainly that **/growth/ itself does not use
-  interest-language** — this is the 2026-06-12 refinement, not yet in base.
-- **Footer fields beyond the base decoder** — `SEEKS`, `ALIGNMENT`, `EXTENT`,
-  `VALUE_MAX`, `LIVENESS`. These operationalize the φ-with-extent and
-  ∇-as-max-value corrections (both base-primary per /quality/ and /power/), plus
-  a recorded-not-judged liveness attestation.
+  place." Honest note retained: base **/growth/ does not yet use
+  interest-language**, so this repo's D1/C1 is now *ahead* of that page — the
+  page (and the compiled Codex §2.2) are the surfaces to update to match, not the
+  repo.
+- **Footer fields** — `SEEKS`, `ALIGNMENT`, `EXTENT`, `VALUE_MAX`, `LIVENESS` —
+  canonical. They operationalize the φ-with-extent and ∇-as-max-value readings
+  (both base-primary per /quality/ and /power/) plus a recorded-not-judged
+  liveness attestation.
 
-These are evolutions consistent with the live pages, held in D1/C1
-implementation, flagged here so the divergence from the *compiled* Codex is
-visible and the human can attest or revise them — never silent drift.
+**Attestation of record:** the Conductor promoted these to canonical on
+2026-07-03. What remains is upstream: base `5qln.com/growth/` and the compiled
+Codex §2.2 should be updated to carry the α-seeking step so the source of record
+matches the repo.

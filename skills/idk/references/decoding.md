@@ -38,9 +38,10 @@ The trail of outputs is what V reads to crystallize. Keep it; do not summarize i
 2. SEEK α     — within X, the irreducible core. Remove it and X collapses.
 3. TEST ≡     — does α stay unchanged when expressed differently? If it shifts, it isn't α.
 4. FIND {α'}  — where does α echo, at what scales? Each echo self-similar to α, not merely related.
-5. VALIDATE Y — α named, ≡ holds, {α'} confirm across scales.
+5. NAME WHAT α SEEKS — the essence is a seed, not a label: it carries a direction. State its self-interest — what α inherently moves toward. This seeking is the handoff Q reads against the field; G without it hands Q nothing to align.
+6. VALIDATE Y — α named, ≡ holds, {α'} confirm across scales, the seeking stated.
 ```
-**Succeeds when** someone could see α in every member of {α'} without being told. α is sought *within* X, never invented alongside it.
+**Succeeds when** someone could see α in every member of {α'} without being told, and what α seeks is named. α is sought *within* X, never invented alongside it.
 
 ### Q — Quality · `Q = φ ⋂ Ω` → Z
 ```
