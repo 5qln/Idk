@@ -42,12 +42,14 @@ stdlib only, Python 3.8+.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -357,9 +359,11 @@ def _trail(state_dir):
     return json.loads(r.stdout)
 
 
-def emit_surface(trail):
+def emit_surface(trail, mode="interactive"):
     """Render the gate contents as a 5QLN surface. Pure: interpolates what the
-    human deposited; adds nothing, fills nothing, judges nothing."""
+    human deposited; adds nothing, fills nothing, judges nothing. A scribe-path
+    compile (--answers) is marked on the surface itself, so the human can see
+    which compiles came through a recording hand and review accordingly."""
     f = {}
     for _, gate in PHASE_GATES:
         content = trail["gates"][gate].get("content") or ""
@@ -418,6 +422,15 @@ def emit_surface(trail):
         "*Compiled by intake.py. Form only — whether the gaps were genuine is*",
         "*the human's, attested at each phase. The trail is private; only the*",
         "*question may cross the membrane.*",
+    ]
+    if mode == "scribe":
+        lines += [
+            "",
+            "*Compiled via the scribe path (--answers): a recording hand carried*",
+            "*these words in. Every field above must be the human's verbatim*",
+            "*words — review each one before this surface is trusted.*",
+        ]
+    lines += [
         "",
         "## ∞0' — Return Question",
         "",
@@ -473,10 +486,15 @@ def _next_cycle_number(log):
     return n + 1
 
 
-def archive(trail, attested, raw, surface_path, log=None):
+def archive(trail, attested, raw, surface_path, log=None, provenance=None):
     """Append one record to the trail, in archive_cycle.py's exact shape.
     Once archived, an intake cycle reads identically to an /idk cycle;
-    the `intake` key is provenance, not a format difference."""
+    the `intake` key is provenance, not a format difference.
+
+    provenance carries the audit fields: mode (interactive|scribe), a
+    non-identifying session fingerprint, and any K-sheets declared in
+    context. None of it verifies anything — it makes the compile's shape
+    visible to a later audit, which is all a trail can honestly do."""
     log = log or main_cycles_log()
     gates = {}
     for g in ("x", "y", "z", "a", "b"):
@@ -497,6 +515,7 @@ def archive(trail, attested, raw, surface_path, log=None):
             "source_path": raw["source_path"] if raw else None,
             "surface_path": str(surface_path),
             "attested_at": {p: a["attested_at"] for p, a in attested.items()},
+            **(provenance or {}),
         },
     }
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -563,9 +582,22 @@ def publish_preview(record, say=print):
 # ── The pipeline ─────────────────────────────────────────────────────────
 
 def compile_cycle(raw=None, state_dir=None, out=None, ask=input, say=print,
-                  answers=None, log=None):
+                  answers=None, log=None, context_sheets=None):
     """source → interview → emit → validate → archive. Strictly left-to-right;
-    the only mutation is the human's, at the interview."""
+    the only mutation is the human's, at the interview.
+
+    context_sheets: names of K-sheets that were in the agent's context during
+    the walk or the compile. Declared, not detected — recorded in the trail so
+    a later audit can see what ground the cycle stood on (the KQ-to-X leak is
+    auditable, not mechanically guarded; the guard is the skill's discipline)."""
+    started = datetime.now(timezone.utc).isoformat()
+    mode = "scribe" if answers is not None else "interactive"
+    # Session linkage without identity: no name, no machine, no IP — just
+    # enough for the human's own audit to tie one cycle to one compile.
+    fingerprint = hashlib.sha256("|".join(
+        [started, (raw or {}).get("source_path") or "", uuid.uuid4().hex]
+    ).encode("utf-8")).hexdigest()[:16]
+
     ok, msg = verify_seal()
     say(msg)
     if not ok:
@@ -581,7 +613,7 @@ def compile_cycle(raw=None, state_dir=None, out=None, ask=input, say=print,
     attested = run_interview(raw, state_dir, ask=ask, say=say, answers=answers)
     trail = _trail(state_dir)
 
-    surface = emit_surface(trail)
+    surface = emit_surface(trail, mode=mode)
     if out is None:
         out_dir = main_cycles_log().parent / "intake"
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -597,7 +629,12 @@ def compile_cycle(raw=None, state_dir=None, out=None, ask=input, say=print,
         raise IntakeHalt("the emitted surface does not carry the grammar — "
                          "not archived. This is emitter drift; report it.")
 
-    record = archive(trail, attested, raw, out, log=log)
+    record = archive(trail, attested, raw, out, log=log, provenance={
+        "mode": mode,
+        "session_fingerprint": fingerprint,
+        "started_at": started,
+        "ksheets_in_context": list(context_sheets or []),
+    })
     say("")
     say("cycle {} archived → {}".format(record["cycle"], log or main_cycles_log()))
     say(f"surface → {out}")
@@ -718,6 +755,11 @@ def main(argv=None):
         p.add_argument("--publish", action="store_true",
                        help="after archiving, run the Idk-commons publish PREVIEW "
                             "(confirmation stays at that membrane, never here)")
+        p.add_argument("--context-sheet", action="append", default=None,
+                       metavar="NAME", dest="context_sheets",
+                       help="declare a K-sheet that was in context during the "
+                            "walk or compile (repeatable) — recorded in the "
+                            "trail for audit, never a guard")
 
     sub.add_parser("selftest", help="round-trip correctness proof (isolated)")
 
@@ -738,7 +780,8 @@ def main(argv=None):
         answers = json.loads(Path(args.answers).read_text(encoding="utf-8"))
 
     try:
-        record, _ = compile_cycle(raw=raw, out=args.out, answers=answers)
+        record, _ = compile_cycle(raw=raw, out=args.out, answers=answers,
+                                  context_sheets=args.context_sheets)
     except IntakeHalt as e:
         print(f"\nhalted: {e}")
         return 1

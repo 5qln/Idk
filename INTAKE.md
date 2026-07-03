@@ -129,6 +129,13 @@ else), and — when Idk-commons is installed — a parse of the record by the
 transport's own `parse_archive_entry`. Any failure names the drift. The same
 proof runs in the test suite (`tests/test_intake.py`) on every change.
 
+The transport stage does not rely on a local install: CI's `round-trip` job
+(`.github/workflows/seal.yml`) fetches Idk-commons on every push and PR,
+runs the selftest with the transport live, and runs the membrane gate over
+the exact bytes intake would hand to publish. The claim is not "the round
+trip holds when the transport happens to be present" — it is verified
+end to end, cross-repo, on every change.
+
 ## 7. Using it
 
 ```bash
@@ -154,6 +161,23 @@ An agent may drive the `--answers` path as a **scribe at the membrane**: it
 conducts the interview conversationally, records the human's words verbatim,
 and never fills a field or defaults an attestation. See
 [`skills/intake/SKILL.md`](skills/intake/SKILL.md).
+
+The trail makes the compile's shape auditable, because no tool can make it
+verifiable:
+
+- a scribe-path compile is **marked on the surface itself** ("compiled via
+  the scribe path — review every field as the human's verbatim words") and
+  in the record (`mode: scribe`), so a recording hand can never look like a
+  live interview;
+- each record carries a **session fingerprint** — a non-identifying hash
+  (no name, no machine, no IP) that ties one cycle to one compile, for the
+  human's own audit of their trail;
+- K-sheets that were in context during the walk are **declared** with
+  `--context-sheet NAME` and recorded (`ksheets_in_context`) — so if a
+  cycle's X later looks like a sheet's KQ, the trail shows what ground the
+  cycle stood on. Declared, not detected: the guard against the KQ-to-X
+  leak stays the skill's discipline; the record makes it reviewable after
+  the fact.
 
 ## 8. What this cannot promise — said plainly
 

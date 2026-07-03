@@ -66,6 +66,14 @@ corruption (L2/L3) regardless of what the tooling then reports.
    python3 scripts/intake.py ingest <SOURCE> --answers answers.json
    ```
 
+   If any K-sheets were in your context during this conversation, declare
+   them — one `--context-sheet NAME` per sheet. The trail records what
+   ground the cycle stood on; omitting a loaded sheet is a false record.
+   Know also that every `--answers` compile is marked on the surface as
+   scribe-compiled: the human will be told to review each field as their
+   verbatim words. That marker is for them, not against you — it is what
+   keeps the recording hand honest and visible.
+
    If it halts — a form violation, a missing field — relay the tool's output
    to the human unedited and let *them* restate. The gate stays shut until
    their words carry the form.

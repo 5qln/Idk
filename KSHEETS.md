@@ -84,6 +84,13 @@ a `KQ` — a question found in material — is text, not spark. The agent never
 offers one as the human's X. If the human's own question later resembles a
 sheet's KQ, that resonance is theirs to notice.
 
+The rule is behavioral, so the trail makes it auditable: sheets that were
+in context during a walk are declared to the intake compile
+(`--context-sheet NAME`) and recorded in the cycle's trail entry
+(`ksheets_in_context`). If a cycle's X later reads like a sheet's KQ, the
+record shows what ground the cycle stood on — declared, not detected; the
+guard stays the discipline, the record makes it reviewable.
+
 ## 5. Using it
 
 ```bash

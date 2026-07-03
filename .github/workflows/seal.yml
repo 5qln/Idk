@@ -2,9 +2,11 @@ name: seal
 
 on: [push, pull_request]
 
-# Two gates. (1) The Codex seal is the repo's identity: every push must carry
-# the byte-identical 217-byte Codex. (2) Form checks: scripts compile, the
-# tests pass, and no SKILL.md reference link is dangling. Form, never life.
+# Three gates. (1) The Codex seal is the repo's identity: every push must
+# carry the byte-identical 217-byte Codex. (2) Form checks: scripts compile,
+# the tests pass, and no SKILL.md reference link is dangling. (3) The round
+# trip: the intake selftest with the Idk-commons transport live, and the
+# membrane gate over the exact publish bytes. Form, never life.
 
 permissions:
   contents: read
@@ -16,6 +18,55 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Verify the Codex seal is byte-identical
         run: python3 bin/lint.py --seal
+
+  # The full round trip, cross-repo: the intake selftest with the transport
+  # stage live (QLN_TRAIL_COMMONS set), plus the membrane gate run over the
+  # exact bytes intake would hand to publish. Without this job the transport
+  # stage is silently skipped everywhere — the round-trip claim would be
+  # partial in CI. Skips visibly (a warning, not a silent green) when the
+  # sibling repo cannot be fetched, e.g. from a fork without access.
+  round-trip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        id: commons
+        continue-on-error: true
+        with:
+          repository: 5qln/Idk-commons
+          path: commons
+      - name: Note when the sibling repo is unreachable
+        if: steps.commons.outcome != 'success'
+        run: echo "::warning::Idk-commons not fetchable — transport stage not exercised in this run"
+      - name: Intake selftest with the transport stage live
+        if: steps.commons.outcome == 'success'
+        env:
+          QLN_TRAIL_COMMONS: ${{ github.workspace }}/commons/skills/trail-commons/trail_commons.py
+        run: |
+          python3 scripts/intake.py selftest | tee selftest.out
+          grep -q "trail-commons parses the intake record  OK" selftest.out
+      - name: Membrane gate on the exact publish bytes
+        if: steps.commons.outcome == 'success'
+        run: |
+          python3 - <<'EOF'
+          import sys, tempfile
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          sys.path.insert(0, "commons/skills/trail-commons")
+          import intake, trail_commons
+          tmp = Path(tempfile.mkdtemp())
+          record, _ = intake.compile_cycle(
+              raw=None, state_dir=tmp / "g", out=tmp / "s.md",
+              ask=None, say=lambda *_: None,
+              answers=intake.SELFTEST_ANSWERS, log=tmp / "cycles.jsonl")
+          args = intake.publish_args(record)
+          public = trail_commons.build_public_file(args[2], args[4])
+          issues = trail_commons.membrane_check(public)
+          assert not issues, f"membrane violations: {issues}"
+          err = trail_commons.verify_hash(public)
+          assert err is None, err
+          print("membrane gate: clean on the exact public bytes")
+          EOF
 
   checks:
     runs-on: ubuntu-latest
