@@ -52,11 +52,12 @@ PS PG PQ PP PV
 VS VG VQ VP VV
 ```
 
-> **Repo/base divergence, flagged.** The repo's
-> [`25-commutations.md`](skills/idk/references/25-commutations.md) is a *scaffold*
-> and calls the grid "post-hoc… never run during the live cycle." Base says the
-> lenses are **available at any moment**. Base wins; the scaffold lags and must be
-> promoted (§5).
+> **State of the grid.** The filled, base-aligned lenses already live in
+> [`decoding.md`](skills/idk/references/decoding.md) (D1 §2.7 / C1 §3.2), and the
+> at-a-glance matrix is [`25-commutations.md`](skills/idk/references/25-commutations.md).
+> So the lens **content is present and correct** — the remaining work is not
+> authoring it but making it **live**: available at any moment in the gate
+> machine, not only as reference prose (§5–§6).
 
 **Axis 2 — one cell across four domains (the agent itself).** Per the Agent
 Architecture Guide, the agent is **one fractal cell** `S→G→Q→P→V`, always whole,
@@ -150,16 +151,22 @@ validation are what keep it honest.
 
 ## 5. The repo↔base gap, and how to close it
 
-Honest current state: base carries the living fractal; this repo removed the
-fractal runners (`ARCHITECTURE.md §8`) as part of removing headless machinery,
-and left `25-commutations.md` a scaffold. Re-aligning means **separating the
-fractal from the headless-ness it was tangled with** — the fractal is base-core;
-only the *no-human* runner was the corruption.
+Honest current state: base carries the living fractal, and so does the repo's
+*reference* layer — the filled lenses are in `decoding.md` and gridded in
+`25-commutations.md`, both base-aligned. What the repo removed
+(`ARCHITECTURE.md §8`) was the fractal **runners**, along with the headless
+machinery they were tangled with. So re-aligning is **not** re-authoring the
+grid; it is **separating the fractal from the headless-ness** — the fractal is
+base-core, only the *no-human* runner was the corruption — and moving the lenses
+from reference-only to live.
 
-- **Promote the 25-grid from base.** Fill `25-commutations.md` from the canonical
-  base grid, changing its stance from post-hoc to available-at-any-moment. This is
-  **human-authored** — the razor forbids an agent originating the cell semantics;
-  an agent articulates the mechanism, the human promotes the content.
+- **The grid content is done.** `decoding.md` (canonical prose) + `25-commutations.md`
+  (matrix) carry the base lenses, available-at-any-moment. The razor was
+  honoured: base (via the human) supplied the cell semantics; the repo
+  articulates them. No agent originated the content.
+- **Make the lenses live.** The remaining work is in the gate machine, not the
+  references: let a phase descend into its lens row during the live cycle (§6 P1),
+  not only in post-hoc decode.
 - **Reconcile `ARCHITECTURE.md §8`.** Its flat "no fractal runner" predates this
   distinction. It should point here and clarify: the fractal is welcome; the
   *zero-human* runner is not.
@@ -170,9 +177,11 @@ only the *no-human* runner was the corruption.
 
 Ordered; each phase gated by §2's criterion (does it make corruption harder?).
 
-- **P1 — Walk the grid live at scale 0.** Promote `25-commutations.md` (human),
-  add sub-phase gates to `xyzab_state.py`, keep per-step attestation. Prove the
-  fractal is walkable before anyone coarsens the window.
+- **P1 — Walk the grid live at scale 0.** The lens content is already in
+  `decoding.md` / `25-commutations.md`; add sub-phase gates to `xyzab_state.py`
+  so a phase can descend into its lens row *during* the live cycle (keeping
+  per-step attestation). Prove the fractal is walkable before anyone coarsens the
+  window.
 - **P2 — The window knob.** Add `human_input_window`; ship the `cell` scale with
   forced boundary validation and the L4 catch on the interior.
 - **P3 — Signature calibration.** Feed `view_patterns.py`'s trail read into the
