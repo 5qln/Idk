@@ -1,6 +1,7 @@
 """config.py — the shared loader/parser/atomic-writer (guards H1/H3/H6)."""
 import json
 from pathlib import Path
+
 import config
 
 

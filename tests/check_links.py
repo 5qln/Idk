@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail if SKILL.md cites a references/ file that does not exist (guards C2)."""
-import re, sys
+import re
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent

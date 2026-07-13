@@ -6,6 +6,26 @@ This document shows the reasoning. If the reasoning is right, the skill and the
 linter follow from it almost mechanically. If something here is wrong, it is
 cheaper to find it now, in prose, than later, in code.
 
+## Architecture consolidation — Hermes plugin boundary
+
+The constitutional decomposition below remains correct. Its application packaging is now clearer: canonical `/idk` should be an independently versioned **general Hermes plugin**. The plugin does not replace L1, D1, C1, or the gate engine; it makes them one installable, opt-in, namespaced, testable application.
+
+```text
+5qln-idk plugin
+├── plugin.yaml + register(ctx)
+├── bundled skills/idk/SKILL.md
+├── registered slash/CLI commands
+├── registered deterministic tools
+├── plugin hooks
+├── codex/seal + schemas
+├── migrations
+└── CLI + gateway + constitutional tests
+```
+
+Use `ctx.register_skill()` rather than copying the skill into the global skills directory as the target design. Tool handlers return JSON strings, accept `**kwargs`, and return structured failures. Hook callbacks accept `**kwargs`; because Hermes logs and skips hook crashes, constitutional fail-closed rules also live in deterministic state transitions. Third-party plugins are explicitly enabled. Domain products such as Investor are separate plugins with tested compatibility; they never fork or edit canonical `/idk`.
+
+Plugin packaging does not solve multi-user isolation. Pairing is door control only. Sensitive or paid participants require participant-keyed state proven by leakage tests or an isolated managed VPS/container. A Telegram onboarding server is a separate front door from the sellable customer data plane.
+
 ---
 
 ## 1. The one idea
@@ -54,7 +74,7 @@ machinery of an impossibility.
 
 ---
 
-## 3. The three layers + the engine
+## 3. The three layers + the engine inside the plugin
 
 The Codex already names the right decomposition. It is not "one file vs. many." It
 is three layers, and they were written into the Codex itself: **L1 the Language,

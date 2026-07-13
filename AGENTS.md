@@ -28,6 +28,8 @@ explains not just how the repo is built but what was deliberately *left out* and
 why — most tempting "improvements" here are things that were already removed on
 purpose.
 
+The current architecture direction is to make this repository the source of an independently versioned general Hermes plugin. The plugin is packaging and integration—not a headless runner. Preserve the skill as the bundled conversational component and move only deterministic authority into registered tools/state. Add commands, hooks, schemas, migrations, and tests without crossing the Membrane. Domain plugins depend on this one; they never retune it.
+
 ## The three hard rules
 
 1. **Never edit the sealed layer.** `codex.md`'s nine invariant lines are

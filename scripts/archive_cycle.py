@@ -4,7 +4,7 @@ archive_cycle.py — Append a completed cycle's trail to cycles.jsonl before res
 
 Usage:
   python3 archive_cycle.py [--session SESSION_ID] [--dry-run]
-  
+
 What it does:
   1. Read the current gate state via xyzab_state.py trail.
   2. If all gates are open → cycle is complete → archive it.
@@ -22,11 +22,11 @@ Stdlib only. Python 3.8+.
 
 import json
 import os
-import sys
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional, Dict, Any, List
+from typing import Any, Dict, List, Optional
 
 CYCLES_DIR = Path(os.environ.get("XYZAB_STATE_DIR", Path.home() / ".5qln"))
 CYCLES_LOG = CYCLES_DIR / "cycles.jsonl"
@@ -71,7 +71,7 @@ def extract_cycle_data(state: Dict[str, Any], session: Optional[str] = None) -> 
             "content": gs.get("content"),
             "opened_at": gs.get("opened_at"),
         }
-    
+
     return {
         "cycle": state.get("cycle", state.get("cycle_count", 0)),
         "gates": gates,
@@ -109,20 +109,20 @@ def archive(session: Optional[str] = None, dry_run: bool = False) -> Optional[Di
     Returns the archived entry, or None if not complete.
     """
     state = get_trail()
-    
+
     if not all_gates_open(state):
         print("Cycle is not complete — not all gates are open. Nothing to archive.")
         print(f"Gates: { {g: state['gates'][g]['open'] for g in GATES} }")
         return None
-    
+
     entry = extract_cycle_data(state, session)
-    
+
     if dry_run:
         print(json.dumps(entry, indent=2, ensure_ascii=False))
         print(f"\nDry run — would append to {CYCLES_LOG}")
         return entry
-    
-    path = append_cycle(entry)
+
+    append_cycle(entry)
     return entry
 
 
@@ -134,12 +134,12 @@ def main():
     parser.add_argument("--session", default=None, help="Session identifier")
     parser.add_argument("--dry-run", action="store_true", help="Show what would be archived")
     args = parser.parse_args()
-    
+
     result = archive(
         session=args.session,
         dry_run=args.dry_run,
     )
-    
+
     if result:
         cycle_num = result["cycle"]
         path = CYCLES_LOG

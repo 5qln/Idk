@@ -20,6 +20,19 @@ python bin/lint.py --seal        # the Codex seal is intact
 python -m py_compile scripts/*.py bin/*.py
 ```
 
+## Hermes plugin consolidation
+
+The target application boundary is a full, independently versioned Hermes plugin—not a copied skill with unrelated host scripts. Contributions to that migration should preserve the existing decomposition while adding `plugin.yaml`, `register(ctx)`, a namespaced bundled skill, explicit commands, deterministic JSON-returning tools, lifecycle hooks, immutable data, schemas/migrations, and package-level tests.
+
+- Keep the sealed Codex byte-identical.
+- Keep the skill as the conversational/posture component; do not replace it with a headless Python runner.
+- Put mechanically enforceable gate, seal, state, archive, export, migration, and participant-binding rules in deterministic code.
+- Make tool handlers return JSON strings, accept `**kwargs`, and report structured failures. Hooks accept `**kwargs`, but constitutional fail-closed rules must not depend on hooks alone.
+- Test explicit enablement and `/idk` command-to-bundled-skill activation in both CLI and Telegram gateway sessions.
+- Treat the present `setup.sh` install as compatibility and migration source until release acceptance passes.
+- Domain plugins depend on canonical `/idk`; no Investor or other domain retuning belongs in this repository.
+- Plugin packaging is not tenancy. Multi-participant claims require participant binding and cross-participant leakage tests or isolated customer data planes.
+
 ## Dating convention
 
 Dates in comments and version strings (e.g. `2026-06-12.2`) are **ISO-8601 dates

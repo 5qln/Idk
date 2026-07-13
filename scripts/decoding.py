@@ -319,8 +319,8 @@ def check_fields(phase: str, fields: Dict[str, str],
                 else REQUIRED_FIELDS.get(phase, []))
     for key in required:
         if not present(key):
-            v.append("missing {}: — end the decoding with the {}-phase footer "
-                     "(see spec)".format(key, phase))
+            v.append(f"missing {key}: — end the decoding with the {phase}-phase footer "
+                     "(see spec)")
 
     if phase == "S" and present("X"):
         if not _looks_like_question(f["X"]):
@@ -358,14 +358,14 @@ def check_fields(phase: str, fields: Dict[str, str],
             except ValueError:
                 v.append("EXTENT must be an integer 0-10")
         if align in ("forced", "none") and present("Z"):
-            v.append("ALIGNMENT is '{}' yet Z is recorded — a forced or "
+            v.append(f"ALIGNMENT is '{align}' yet Z is recorded — a forced or "
                      "absent intersection cannot crystallize Z (L2/L4). "
                      "Report the extent honestly and stop; the honest "
-                     "non-lock is the phase output".format(align))
+                     "non-lock is the phase output")
         if align in ("natural", "partial") and not present("Z"):
-            v.append("ALIGNMENT is '{}' but no Z — name what actually "
+            v.append(f"ALIGNMENT is '{align}' but no Z — name what actually "
                      "locked: the portion of φ's interest the field "
-                     "genuinely receives".format(align))
+                     "genuinely receives")
 
     if phase == "P":
         if present("A") and not present("VALUE_MAX"):

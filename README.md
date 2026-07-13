@@ -59,6 +59,12 @@ opens a new question (V).
 
 ## Run it
 
+### Target Hermes plugin install
+
+Canonical `/idk` is being consolidated as an independently versioned general Hermes plugin. The plugin bundles this repo's skill, deterministic gate/state tools, commands, hooks, immutable Codex data, schemas, migrations, archive/export behavior, and tests. The final repository/install identifier remains to be released; once available, the supported flow will be `hermes plugins install … --enable`, loaded-state verification, and a fresh process/session.
+
+The current `setup.sh` path below remains the operational compatibility install until the plugin passes CLI and gateway acceptance tests. It is migration source, not the long-term package boundary.
+
 Send one message to your Hermes agent:
 
 > Clone `https://github.com/5qln/Idk` into `~/idk`, run `bash ~/idk/setup.sh`,
@@ -90,6 +96,7 @@ tool on its own.
 
 | Path | Layer | For |
 | --- | --- | --- |
+| `plugin.yaml` + plugin registration *(target)* | **Application boundary** | Explicit opt-in install, namespaced bundled skill, commands, tools, hooks, data, migrations, self-test, and release compatibility. Not implemented in this repository yet. |
 | `codex.md` | **L1 — Language** | Nine invariant lines. Sealed, byte-identical, never edited. |
 | `scripts/xyzab_state.py` | **Engine** | Gate machine — enforces phase sequence, persists state. Never runs the cycle. |
 | `scripts/decoding.py` | **Canonical Decoder** | Phase essence decoding, footer validation, structural checks. Travels verbatim with every prompt. |

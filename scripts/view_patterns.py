@@ -17,11 +17,9 @@ Stdlib only. Python 3.8+.
 
 import json
 import os
-import sys
 from collections import Counter
-from datetime import datetime
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import Any, Dict, List
 
 CYCLES_DIR = Path(os.environ.get("XYZAB_STATE_DIR", Path.home() / ".5qln"))
 CYCLES_LOG = CYCLES_DIR / "cycles.jsonl"
@@ -47,7 +45,7 @@ def overview(cycles: List[Dict[str, Any]]) -> str:
 
     lines = [
         f"{'─' * 58}",
-        f"  /idk — Cycle Archive Overview",
+        "  /idk — Cycle Archive Overview",
         f"  Total cycles: {len(cycles)}",
     ]
 

@@ -27,13 +27,13 @@ Usage:
 Install: copy this file into any project. No pip install needed.
 """
 
+import argparse
 import json
 import os
 import sys
-import argparse
-from pathlib import Path
 from datetime import datetime, timezone
-from typing import Optional, Dict, Any
+from pathlib import Path
+from typing import Any, Dict, Optional
 
 # ─── Constants ────────────────────────────────────────────────────
 
@@ -150,7 +150,7 @@ def _yellow(text: str) -> str:
 # ─── State Path ────────────────────────────────────────────────────
 
 def state_dir() -> Path:
-    """Resolve state directory. 
+    """Resolve state directory.
     Use $XYZAB_STATE_DIR if set, otherwise ~/.5qln/
     """
     env = os.environ.get("XYZAB_STATE_DIR")
@@ -236,7 +236,8 @@ def cmd_status(state: Dict[str, Any]) -> None:
     print()
     print(f"  {br}")
     n_pending = pending or "none (all open)"
-    print(f"  {_bold('xyzab Transition Gates')}  ·  cycle {state['cycle_count']}  ·  pending: {n_pending}")
+    title = _bold("xyzab Transition Gates")
+    print(f"  {title}  ·  cycle {state['cycle_count']}  ·  pending: {n_pending}")
     print(f"  {br}")
     for gate in GATES:
         print(_gate_line(gate, state))
