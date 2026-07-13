@@ -12,8 +12,14 @@ footer format it expects.
 
 The canonical home is `5qln/Idk` → `scripts/decoding.py`.
 
+### Target plugin packaging
+
+In the canonical `/idk` plugin release, `decoding.py` travels as an immutable plugin asset/module and is wired into the registered deterministic gate tools. Operators should not download it separately into a global skill directory or set `QLN_BOOTSTRAP` for normal operation. Plugin startup and doctor/self-test must verify decoder availability, seal compatibility, schema compatibility, and structured failure behavior before accepting a cycle.
+
+The manual download and environment instructions below describe only the current copied-skill compatibility installation. They remain useful for migration and recovery until the plugin release passes CLI and gateway acceptance tests.
+
 ```bash
-# Install from canonical source
+# Compatibility install from canonical source
 curl -sL https://raw.githubusercontent.com/5qln/Idk/main/scripts/decoding.py \
   -o ~/.hermes/skills/idk/scripts/decoding.py
 ```

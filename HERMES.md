@@ -40,6 +40,8 @@ replacing it.
 public domain. It runs on *your* Hermes, on your machine. No account, no token,
 no one owns it. Installing it is joining it.
 
+The target application form is a free, independently versioned Hermes plugin: the constitutional skill, gate/state tools, commands, hooks, schemas, migrations, and tests travel together and are explicitly enabled. The current clone-and-`setup.sh` instructions remain the compatibility path until that plugin release passes both CLI and gateway tests.
+
 ```
 Clone github.com/5qln/Idk into ~/idk, run bash ~/idk/setup.sh,
 then load the idk skill. When it's ready, wait for me.

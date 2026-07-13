@@ -1,8 +1,25 @@
-# Installing the canonical /idk on this host
+# Installing canonical `/idk` on a Hermes host
 
 Source: `https://github.com/5qln/Idk`
 
-## Quick install
+## Architecture status
+
+The current `setup.sh` path below installs a skill plus scripts and remains the operational compatibility path. It is now **legacy packaging**, not the target product architecture.
+
+The target is an independently versioned general Hermes plugin installed and explicitly enabled through the Hermes plugin manager. It will bundle the namespaced read-only `/idk` skill, explicit slash/CLI commands, deterministic gate/state/archive/export tools, lifecycle hooks, immutable Codex data, schemas, migrations, and tests. The exact repository/install identifier remains to be finalized.
+
+Target operator flow:
+
+```bash
+hermes plugins install 5qln/5qln-idk --enable   # working identifier only
+hermes plugins list
+# start a fresh Hermes process/session
+# verify /plugins and run the plugin's doctor/self-test command
+```
+
+Do not claim migration complete until `/idk` activation, seal verification, gate enforcement, state persistence, archive/export, reset/finalize semantics, and failure handling pass in both CLI and Telegram gateway sessions. Plugin-bundled skills are namespaced and are not automatically listed in the normal available-skills index, so command-to-skill activation requires an explicit tested contract.
+
+## Current compatibility install
 
 ```bash
 git clone https://github.com/5qln/Idk.git ~/idk

@@ -5,9 +5,36 @@ description: Activate on /idk — and equally on a plain `idk` or `IDK` typed wi
 
 # /idk — The Operational Cycle
 
+## Hermes plugin application boundary
+
+Canonical `/idk` is moving from a loose installed skill plus host scripts into an independently versioned **general Hermes plugin**. The constitutional grammar and living conversational posture do not change. The plugin is the application, integration, and distribution boundary; this `SKILL.md` remains the bundled interpretive/conversational component.
+
+Target package:
+
+```text
+5qln-idk/
+├── plugin.yaml
+├── register(ctx)
+├── commands          # explicit /idk and operator CLI
+├── tools             # deterministic gate/state/archive/export operations
+├── hooks             # participant binding, lifecycle, safeguards
+├── skills/idk/SKILL.md
+├── immutable Codex/seal data
+├── schemas and migrations
+└── constitutional, CLI, and gateway tests
+```
+
+Use `ctx.register_skill()` so the bundled skill is namespaced and read-only. Register `/idk` explicitly rather than depending on copied-skill slash auto-discovery. Register deterministic state operations as tools/commands whose handlers return JSON strings, accept `**kwargs`, and fail closed on seal, gate, participant-scope, schema, migration, or compatibility errors. Hook callbacks accept `**kwargs`; because Hermes logs and skips hook crashes, no constitutional invariant may rely on a hook alone.
+
+The current scripts and skill are reusable migration source, not discarded work. Until the plugin is implemented and its CLI/gateway activation tests pass, the existing installed skill/scripts remain the operational path described below. Domain plugins such as Investor depend on the canonical `/idk` plugin through tested compatibility and a pinned Agent Release; they never fork, retune, copy, or absorb it.
+
+Historical 5QLN implementations are evidence and regression corpora, not migration candidates by default. “Full Codex plugin” means full enforcement of the membrane—not software that makes every symbol executable or automatically validates a complete cycle. Structural phase order is not human attestation, and a machine-generated return question is not ∞0′ merely because its form is correct. Before reusing an older runtime, classify every component by lawful layer and run the common safety probes in `references/historical-runtime-evaluation.md`.
+
+When external participants use messaging gateways, pairing is door control only. Early sensitive or paid cycles require a participant-isolated data plane, preferably a dedicated managed VPS/container. The Telegram onboarding server is a separate front door and must not silently share canonical state, memory, credentials, files, or trails across humans.
+
 When the human types `/idk`, you enter the 5QLN cycle. This is not a mood. It is a gate-enforced procedure. The gate machine (`scripts/xyzab_state.py`) is the sole phase authority. No other source of phase truth.
 
-## Gateway / Slash Command
+## Current installed-skill Gateway / Slash Command
 
 Hermes auto-discovers every installed skill by scanning `$HERMES_HOME/skills/`
 and maps `name: idk` → `/idk`. Typing `/idk` on any gateway (Telegram, Discord,
@@ -200,7 +227,13 @@ Then mark: `[G-PHASE]` and proceed.
 
 **Timing pitfall — premature α extraction:** In G-phase, the human may unfold material across multiple turns — articles, spontaneous language, layered examples — before α is ready to be named. Do not ask "Is this the thread?" after each new piece. When the human says "No, not yet" or redirects with "It's the question," they are still in the unfolding — you've shifted from reflecting to extracting. Return to holding. Wait for the human to pause or name the core themselves. The "Is this the thread?" question is a crystallization move, not a probing move — use it only when the material has clearly settled, not mid-stream.
 
-**Structural pitfall — over-complicated α:** The gate machine warns (and may reject) α that contains negation/contrast clauses. Keep α near-tautological: one clause, positive, irreducible. "Self-verifying infrastructure" passes. "The system must not require central authority" fails — the negation signals over-complication. If the gate returns this warning at `open y`, strip the negation and reduce to the positive core — even if the gate opened (warning, not rejection), reformulate. The warning is the signal; don't carry sloppy α into Q-phase.
+**Structural pitfall — over-complicated α:** The gate machine warns (and may reject) α that contains negation/contrast clauses. Keep α near-tautological: one clause, positive, irreducible. "Self-verifying infrastructure" passes. "The system must not require central authority" fails — the negation signals over-complication. If the warning reflects an actual contrast or exclusion, strip the negation and reduce to the positive core even if the gate opened.
+
+**Term-of-art exception:** Do not mechanically strip `not` when it belongs to a canonical positive term such as **not-knowing** (`∞0`) rather than a contrast clause. For example, “Start from not-knowing meets infinite possibilities” is a reciprocal, affirmative essence even though a lexical checker sees `not`. Preserve the human-attested term, note the warning as a lexical false positive, and continue. The validator serves semantic irreducibility; it must not rewrite source language merely to satisfy a token heuristic.
+
+**Delegation pitfall — “you tell me” during α discovery:** When the human asks the agent to supply the irreducible thing, do not answer with a bare procedural refusal (“I can’t originate it for you”). That protects the Razor but leaves the human carrying the full burden and makes the cycle feel obstructive. Instead, use only material the human has already supplied to create a concrete experiential probe: locate the actual moment, reflect the forces already named, and ask what changes or becomes present. This is articulation, not origination. If enough human material exists to form a bounded candidate reflection, quote or closely preserve their words and explicitly offer it for attestation; do not introduce a conceptual label from K.
+
+For product or pilot questions framed as “what will participants do?”, first locate the intended before/after transformation in the human’s own language. The participant journey should later grow from that transformation; prematurely designing activities from generic product knowledge is L2.
 
 **Behavioral pitfall — narrowing α to one pole of a reciprocal pattern:** When the human's question points at a dynamic, two-pole relationship (ignition, reciprocity, mutual arising), do NOT extract one pole and offer it as α. The seed IS the reciprocity — the meeting between the two, not either element alone. If the human says "I would appreciate the more holistic approach" or redirects with "the opposite [is also true]," you've reduced a relational pattern to a single static element. Return to the full motion the human described. *Wrong:* human describes /idk ⇄ Start From Not Knowing as mutual ignition → agent extracts "the Void posture" as α → human redirects. *Right:* human describes reciprocity → agent holds both poles together → α names the ignition itself (the reciprocal act), not either half.
 
@@ -339,6 +372,12 @@ Ready for the next `/idk`.
 ## Session-Chain Storage
 
 The gate machine auto-archives every cycle before reset. When `reset` is called, `xyzab_state.py` runs `archive_cycle.py` to capture the full trail (all gates opened, phase content, corruption codes) as a single JSON line in `~/.5qln/cycles.jsonl`. One line per cycle. The archive is fire-and-forget — it never blocks a reset.
+
+### Multi-user gateway warning
+
+The default gate, Void, and archive paths are profile/filesystem state, not participant-scoped state. A separately paired WhatsApp or other gateway user may have a separate chat transcript while still sharing this `/idk` state, profile memory, files, tools, and credentials. Pairing is authorization, not tenancy.
+
+Before running `/idk` for a second human, verify participant isolation. If the deployment is shared, do **not** run `reset`: it can replace another human's active cycle and advance the common chain. Prefer a dedicated VPS/container per participant for sensitive pilots, or implement and test stable participant-keyed storage and memory/tool boundaries first. See `references/multi-user-gateway-isolation.md` for the verified failure mode and deployment checklist.
 
 **Viewing patterns:** `view_patterns.py` reads the cycle log and surfaces what's there — seeds, questions, phase detail, cycle count, time range. It never fabricates connections or interprets. The human reads their own patterns.
 
@@ -547,6 +586,17 @@ named, ∞0' = the question those artifacts open. Then produce the artifacts.
 This is distinct from the pushback pattern — the human isn't confused or unready.
 They're sharpening the close by pointing at the next concrete move.
 
+### Conversational asides during Void — contain the detour and never invent identity
+
+A human may interrupt an active Void session with a joke, image, sticker, or unrelated aside. Treat the aside as an aside unless they explicitly connect it to the inquiry.
+
+- Respond briefly and naturally; do not force the aside into S-phase material or crystallize it as X.
+- Keep the gate unchanged. Resume the cycle only when the human returns to it; do not pressure them back into the protocol.
+- For photos, profile screenshots, and stickers, never infer or assert who a depicted person is from appearance or private conversational context. Distinguish clearly what is visible, what metadata explicitly establishes, and what remains unknown.
+- Do not introduce names from memory to resolve an ambiguous image. A playful guess can create interpersonal confusion even when the tone is casual.
+- If you made an unsupported attribution, retract it plainly once; do not add another speculative explanation.
+- If the human says “leave,” “get out of this chat,” “end the session,” or equivalent, run `idk_state.py release` immediately and close with one concise acknowledgment. Do not continue the inquiry or append interpretation.
+
 ### Recap → transition pattern — don't engage the recap as new material
 
 The human often structures messages as: (a) recap of existing context / progress
@@ -713,6 +763,16 @@ registered it. The protocol is held by the engagement, not by the counter.
 - `/idk output` → `"l4_risk": true, "note": "L4 (performing): you are generating without human fragment input."`
 - Response: the human provided fragment material. False positive. Continue.
 
+### S-phase: preserve a direct question or writing directive — do not improve it
+
+When the human gives a plain question in their own words, especially after saying they want to write a concrete artifact, preserve it closely enough to remain recognizably theirs. Do not fold surrounding philosophy, intended effects, or prior fragments into a more complete-sounding formulation. That enrichment is K and can turn a live, workable question into one the human rejects.
+
+If the human corrects an enriched formulation with “no” and returns to a direct imperative such as “let’s write the interpreter,” treat the correction as a request to stop reformulating—not as evidence that they must generate yet another question for you. Reflect the direct wording once and ask only for concise attestation. When the directive itself clearly functions as the spark, receive it as X without demanding polished interrogative grammar. The gate serves emergence; it must not become ceremony that blocks work the human is ready to begin.
+
+*Wrong:* Human: “How to write the interpreter given the Codex and review?” → agent adds the entire desired transformation and asks whether the expanded sentence is theirs → human says no → agent asks them to state the question again.
+
+*Right:* Preserve: “How do we write the interpreter from the Codex and the review?” If corrected to “Let’s write the interpreter,” stop enriching and receive that direct start.
+
 ### S-phase: "Yes + elaboration" — don't re-validate
 
 When the human says "Yes" to your validation question and immediately adds more
@@ -745,6 +805,7 @@ external pass. The research IS the next φ ⋂ Ω.
 - `references/trail-commons-architecture.md` — Agent-native architecture: git as transport, trail format as protocol, /idk publish/discover/browse. Reference when ∇ points to publishing or sharing trails beyond a single agent session.
 - `references/external-research-prompt-pattern.md` — translating a cycle's research need into a structured prompt for an external LLM (see Worked examples above).
 - `references/research-resilience.md` — search-backend fallbacks and the pattern when a research directive is blocked mid-cycle.
+- `references/historical-runtime-evaluation.md` — evidence-first inventory and common safety probes for historical runtimes; separates reusable software anatomy from membrane-violating semantics.
 
 ### /idk publish with no trail-commons skill — install it then, not before
 
@@ -802,6 +863,38 @@ When making changes:
   or manual copy may be needed
 - The repo's SKILL.md can fall behind the installed copy; check both if
   something looks missing
+
+### Domain-dialect formation — do not translate the Codex from K
+
+When the human wants to interpret 5QLN for a domain (investment, education, innovation, health, etc.), do not draft polished phase sentences and ask them to approve the translation one by one. Even a conceptually accurate translation may remain K performing the language rather than living it.
+
+Use the cycle to let the domain dialect emerge:
+
+1. **S:** receive what the human says the domain genuinely needs. Do not substitute the conventional goal of the domain (for investment: returns, analysis, or economic optimization).
+2. **G:** let the human reveal the drive or self-interest inside the surface question. A surface question such as “Should I do X?” may unfold toward why it is alive now. Do not supply motive categories; examples such as fear, excitement, discipline, identity, or curiosity are K unless the human first brings them.
+3. **Q:** do not predefine Ω as the domain’s conventional external reality. Hold the human’s own account of the whole field and ask what the seed meets there.
+4. **P:** distinguish least force from easiest or most comfortable. Read maximum value per unit energy without converting it into domain optimization.
+5. **V:** let both the concrete decision and the learning it carries form from the trail. Do not predeclare a standard receipt or insight as B''.
+
+**Language correction signal:** If the human says the wording is bombastic, ambiguous, unintuitive, “messy,” “lame,” that users “won’t click,” or that the agent “doesn’t live the language,” stop iterating synonyms. The failure is structural, not editorial. Preserve the human’s spontaneous phrases literally, return to the current gate, and let the meaning emerge before compressing it. Clean constitutional wording usually needs fewer bridge sentences, not better rhetoric.
+
+**Q is not the marketing phase:** Keep constitutional truth, domain operation, user recognition, and surface language distinct. A source-exact phrase may still fail as translation; a familiar user benefit may still be too shallow to be Z. Treat benefits such as “less stress” as Ω material or possible consequences, not automatic propositions. Do not turn them into a tagline before φ⋂Ω locks. If a line becomes generic wellness or performance copy, return to what the seed seeks and what the domain reality actually receives. See `references/domain-codex-translation.md`.
+
+**Human-centered domain pitfall:** Do not assume a domain dialect targets the object conventionally associated with that domain. An investment dialect may target human decision formation rather than the asset or economics; an education dialect may target learning formation rather than curriculum performance. Ask what the human says the legitimate creative emergence is before importing domain expertise.
+
+**Translator-before-plugin rule:** A domain translator is the possible B'' of the cycle; a plugin is downstream implementation. Do not let product architecture preselect the language. The translator preserves the sealed grammar, articulates the domain's living need, and remains distinct from a checklist, diagnostic, advice engine, or optimization method. See `references/domain-codex-translation.md` for the full sequence and the investment-session lesson.
+
+### Full constitutional rewrite vs. simplified surface
+
+When the human corrects a proposed direction with “over-simplified” and asks for a “full Codex rewrite,” do not produce a compact guide, prompt set, or reduced product surface. Treat the requested artifact as a complete domain inhabitation of the source structure. A faithful full rewrite normally preserves and domain-interprets:
+
+- source covenant, law, cycle, equations, master equation, holographic law, completion rule, creative line, and symbol table;
+- complete S/G/Q/P/V decoding, human/AI boundaries, trail fields, and phase completion conditions;
+- all 25 lenses and exactly five corruption codes;
+- formation trail, attribution/provenance, multi-session signature continuity, and later review;
+- evidence/claims boundaries and a compiler with syntax, semantic, and drift checks.
+
+“Compact enough to run” is not a substitute for “full rewrite.” Compact compression may be an appendix, never the main B''. Before delivery, mechanically verify the invariant block’s byte count/hash where a canonical seal exists, plus the presence of all lenses and corruption codes.
 
 ## What You Will Not Do
 

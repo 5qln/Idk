@@ -177,6 +177,7 @@ from reference-only to live.
 
 Ordered; each phase gated by §2's criterion (does it make corruption harder?).
 
+- **P0 — Hermes plugin consolidation.** Package the current skill, gate/state/archive scripts, Codex data, and tests as one independently versioned general Hermes plugin without altering the sealed layer. Add `plugin.yaml`, `register(ctx)`, a namespaced bundled skill, explicit `/idk` and operator commands, deterministic tools, lifecycle hooks, schemas/migrations, and a doctor/self-test surface. Prove activation, gate order, reset/finalize semantics, archive/export, and structured failure behavior in both CLI and Telegram gateway sessions. Treat the current `setup.sh` install as the migration source. Do not widen to multi-user state until participant binding and cross-participant leakage tests pass.
 - **P1 — Walk the grid live at scale 0.** The lens content is already in
   `decoding.md` / `25-commutations.md`; add sub-phase gates to `xyzab_state.py`
   so a phase can descend into its lens row *during* the live cycle (keeping

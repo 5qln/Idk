@@ -8,6 +8,8 @@ because that is where a cycle begins; [`Idk-commons`](https://github.com/5qln/Id
 and [`questions`](https://github.com/5qln/questions) link here rather than
 keeping their own copy, so there is one source of truth to keep honest.
 
+**Hermes application boundary:** `5qln/Idk` is to be distributed as an independently versioned general Hermes plugin. The plugin wraps the practice's existing skill, deterministic engine, commands, hooks, immutable data, schemas, migrations, and tests; it does not change the sealed Codex or merge the three repositories. Domain applications such as Investor are separate dependent plugins. Messaging onboarding and managed customer VPS topology remain outside this three-repository membrane map except where they carry or host the practice.
+
 ---
 
 ## 1. The one law, across three repos
@@ -22,7 +24,7 @@ of holding that membrane and letting exactly one thing — a question — cross 
 
 | Repo | Layer | Holds | And only that |
 | --- | --- | --- | --- |
-| [`5qln/Idk`](https://github.com/5qln/Idk) | **The practice** | The gate-enforced cycle a human walks with an agent: `S → G → Q → P → V`. | The trail stays here, private. |
+| [`5qln/Idk`](https://github.com/5qln/Idk) | **The practice and canonical Hermes plugin source** | The gate-enforced cycle a human walks with an agent: `S → G → Q → P → V`; packaged as one plugin application. | The trail stays here, private. |
 | [`5qln/Idk-commons`](https://github.com/5qln/Idk-commons) | **The transport** | `trail-commons` — strips a finished cycle to **X** and **∞0′**, gates it, carries it out only after the human attests. | It carries; it never authors. |
 | [`5qln/questions`](https://github.com/5qln/questions) | **The commons** | The public, CC0 record: questions only, no answers, no authors. | Nothing private ever lands here. |
 
