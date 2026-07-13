@@ -25,19 +25,18 @@ Commands:
 import json
 import os
 import sys
-from pathlib import Path
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional
 
 from config import (
-    config_path, load_idk_config, parse_simple_yaml, atomic_write_json,
+    atomic_write_json,
+    load_idk_config,
 )
 
 
-
-
 def state_file(cfg: dict) -> Path:
-    d = Path(cfg["state_dir"])
+    d = Path(cfg["state_dir"]).expanduser()
     d.mkdir(parents=True, exist_ok=True)
     return d / "idk_state.json"
 
@@ -270,7 +269,8 @@ def _minutes_in_void(state: dict) -> float:
 
 
 def _log_to_if_db(cfg: dict, state: dict):
-    if_path = Path(cfg.get("inquiry_field_path", str(Path.home() / ".5qln" / "inquiry-field")))
+    default_path = str(Path.home() / ".5qln" / "inquiry-field")
+    if_path = Path(cfg.get("inquiry_field_path", default_path)).expanduser()
     if_path.mkdir(parents=True, exist_ok=True)
     entry = {
         "session_type": "idk_void",
@@ -342,7 +342,8 @@ if __name__ == "__main__":
     cfg = load_idk_config()
     args = sys.argv[1:]
     if not args:
-        print("Usage: idk_state.py <open|fragment|reflect|deepen|output|crystallize|release|status|close> [args]")
+        commands = "open|fragment|reflect|deepen|output|crystallize|release|status|close"
+        print(f"Usage: idk_state.py <{commands}> [args]")
         sys.exit(1)
 
     cmd = args[0]

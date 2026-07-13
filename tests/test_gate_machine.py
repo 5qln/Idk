@@ -2,7 +2,6 @@
 
 Drives the real CLI in an isolated XYZAB_STATE_DIR so nothing touches ~/.5qln.
 """
-import json
 import subprocess
 import sys
 from pathlib import Path

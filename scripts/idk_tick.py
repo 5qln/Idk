@@ -15,18 +15,14 @@ Usage: python3 idk_tick.py
 """
 
 import json
-import os
-import sys
-from pathlib import Path
 from datetime import datetime, timezone
+from pathlib import Path
 
 from config import load_idk_config
 
 
-
-
 def state_file(cfg: dict) -> Path:
-    d = Path(cfg["state_dir"])
+    d = Path(cfg["state_dir"]).expanduser()
     return d / "idk_state.json"
 
 
@@ -55,7 +51,10 @@ def main():
                 "type": "void_timeout",
                 "hours": round(hours, 1),
                 "threshold": cfg["max_void_hours"],
-                "message": f"Void open for {round(hours, 1)} hours. Still here. No rush. Is there a seed stirring?"
+                "message": (
+                    f"Void open for {round(hours, 1)} hours. Still here. No rush. "
+                    "Is there a seed stirring?"
+                ),
             })
 
     outputs = state.get("agent_outputs_in_void", 0)
@@ -64,7 +63,10 @@ def main():
             "type": "L4_risk",
             "agent_outputs": outputs,
             "threshold": cfg["max_agent_outputs_in_void"],
-            "message": "Agent outputs in Void exceeded threshold. Possible L4 — performing depth posture."
+            "message": (
+                "Agent outputs in Void exceeded threshold. "
+                "Possible L4 — performing depth posture."
+            ),
         })
 
     fragments = state.get("fragments", [])
@@ -77,7 +79,10 @@ def main():
                 alerts.append({
                     "type": "void_stale",
                     "hours_since_last_fragment": round(hours_since, 1),
-                    "message": "No new fragments in 6+ hours. Is the Void still active, or has the human moved on?"
+                    "message": (
+                        "No new fragments in 6+ hours. Is the Void still active, "
+                        "or has the human moved on?"
+                    ),
                 })
 
     if not alerts:
